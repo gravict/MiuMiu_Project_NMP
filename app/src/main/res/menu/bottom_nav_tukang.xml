@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/itemPesananMasuk"
+        android:icon="@drawable/ic_orders"
+        android:title="Pesanan Masuk" />
+    <item
+        android:id="@+id/itemPekerjaan"
+        android:icon="@drawable/ic_work"
+        android:title="Pekerjaan" />
+    <item
+        android:id="@+id/itemProfil"
+        android:icon="@drawable/ic_person"
+        android:title="Profil" />
+</menu>
