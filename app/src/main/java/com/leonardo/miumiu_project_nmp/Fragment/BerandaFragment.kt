@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.core.os.BundleCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
 import com.android.volley.Response
@@ -18,6 +19,7 @@ import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Adapter.TukangAdapter
+import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.databinding.FragmentBerandaBinding
 import org.json.JSONObject
@@ -28,12 +30,23 @@ class BerandaFragment : Fragment() {
     var listKategori: ArrayList<String> = ArrayList()
     var listUrutkan = arrayOf("Jarak Terdekat", "Tarif Termurah", "Rating Tertinggi")
 
-    var lat_user: Double = 0.0
-    var lng_user: Double = 0.0
-    var nama: String = ""
+    lateinit var user: Pengguna
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        arguments?.let {
+            user = BundleCompat.getParcelable(
+                it,
+                "DATA_USER",
+                Pengguna::class.java
+            ) as Pengguna
+        }
+    }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         binding = FragmentBerandaBinding.inflate(inflater, container, false)
@@ -43,15 +56,7 @@ class BerandaFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val sharedFile = "Tukangku"
-        val shared: SharedPreferences? = context?.getSharedPreferences(
-            sharedFile, Context.MODE_PRIVATE
-        )
-        lat_user = shared?.getString("USER_LAT", "0.0")?.toDouble() ?: 0.0
-        lng_user = shared?.getString("USER_LNG", "0.0")?.toDouble() ?: 0.0
-        nama = shared?.getString("USER_NAME", "") ?: ""
-
-        binding.txtNamaUser.text = "Halo, " + nama
+        binding.txtNamaUser.text = "Halo, " + user.nama
 
         val adapterUrutkan = ArrayAdapter(
             requireContext(),
@@ -172,8 +177,8 @@ class BerandaFragment : Fragment() {
                     "filterNama" to filterNama,
                     "urutkan" to urutkan,
                     "status" to statusTukang,
-                    "lat_user" to lat_user.toString(),
-                    "lng_user" to lng_user.toString()
+                    "lat_user" to user.lat.toString(),
+                    "lng_user" to user.lng.toString()
                 )
                 return params
             }
@@ -193,7 +198,11 @@ class BerandaFragment : Fragment() {
 
     companion object {
         @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            BerandaFragment()
+        fun newInstance(user: Pengguna) =
+            BerandaFragment().apply {
+                arguments = Bundle().apply {
+                    putParcelable("DATA_USER", user)
+                }
+            }
     }
 }

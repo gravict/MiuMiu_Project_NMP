@@ -9,6 +9,8 @@ import androidx.viewpager2.widget.ViewPager2
 import com.leonardo.miumiu_project_nmp.Adapter.ViewPagerAdapter
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Fragment.BerandaFragment
+import com.leonardo.miumiu_project_nmp.Fragment.PesananFragment
+import com.leonardo.miumiu_project_nmp.Fragment.ProfileUserFragment
 import com.leonardo.miumiu_project_nmp.R
 import com.leonardo.miumiu_project_nmp.databinding.ActivityUserMainBinding
 
@@ -19,22 +21,15 @@ class UserMainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityUserMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         user = intent.getParcelableExtra("EXTRA_PENGGUNA")!!
 
-        var sharedFile = "Tukangku"
-        var shared: SharedPreferences = getSharedPreferences(sharedFile, Context.MODE_PRIVATE)
-        var editor: SharedPreferences.Editor = shared.edit()
-
-        editor.putString("USER_LAT", user.lat.toString())
-        editor.putString("USER_LNG", user.lng.toString())
-        editor.putString("USER_NAME", user.nama)
-        editor.apply()
-
-
-        fragments.add(BerandaFragment())
+        fragments.add(BerandaFragment.newInstance(user))
+        fragments.add(PesananFragment.newInstance(user))
+        fragments.add(ProfileUserFragment.newInstance(user))
 
         binding.viewPager.adapter = ViewPagerAdapter(this, fragments)
 
