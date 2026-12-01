@@ -10,7 +10,6 @@ import com.android.volley.Response
 import com.android.volley.VolleyError
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.leonardo.miumiu_project_nmp.MainActivity
 import com.leonardo.miumiu_project_nmp.RegisterTukangActivity
 import com.leonardo.miumiu_project_nmp.RegisterUserActivity
 import com.leonardo.miumiu_project_nmp.databinding.ActivityLoginBinding
@@ -46,15 +45,11 @@ class LoginActivity : AppCompatActivity() {
 
                         if (obj.getString("result") == "success") {
                             if (obj.getString("peran") == "user") {
-                                val intent = Intent(this, MainActivity::class.java)
-                                intent.putExtra("peran", "kamu user")
-                                startActivity(intent)
-                                finish()
+                                Toast.makeText(this, "Login berhasil sebagai User", Toast.LENGTH_SHORT).show()
+                                // TODO: Arahkan ke UserMainActivity setelah logika POV User dibuat
                             } else if (obj.getString("peran") == "tukang") {
-                                val intent = Intent(this, MainActivity::class.java)
-                                intent.putExtra("peran", "kamu tukang")
-                                startActivity(intent)
-                                finish()
+                                Toast.makeText(this, "Login berhasil sebagai Tukang", Toast.LENGTH_SHORT).show()
+                                // TODO: Arahkan ke TukangMainActivity setelah logika POV Tukang dibuat
                             }
                         } else {
                             Toast.makeText(this, "Email atau password salah", Toast.LENGTH_SHORT).show()

@@ -44,7 +44,7 @@ class RegisterUserActivity : AppCompatActivity() {
                     if (obj.getString("result") == "success") {
                         Toast.makeText(this, "Register berhasil!", Toast.LENGTH_SHORT).show()
 
-                        val intent = Intent(this, MainActivity::class.java)
+                        val intent = Intent(this, LoginActivity::class.java)
                         startActivity(intent)
                         finish()
 
