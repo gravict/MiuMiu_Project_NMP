@@ -10,9 +10,12 @@ import com.android.volley.Response
 import com.android.volley.VolleyError
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.leonardo.miumiu_project_nmp.Pengguna
 import com.leonardo.miumiu_project_nmp.RegisterTukangActivity
 import com.leonardo.miumiu_project_nmp.RegisterUserActivity
 import com.leonardo.miumiu_project_nmp.databinding.ActivityLoginBinding
+import com.leonardo.miumiu_project_nmp.databinding.ActivityTukangMainBinding
+import com.leonardo.miumiu_project_nmp.databinding.ActivityUserMainBinding
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -44,12 +47,23 @@ class LoginActivity : AppCompatActivity() {
                         val obj = JSONObject(it)
 
                         if (obj.getString("result") == "success") {
+
+                            val pengguna = Pengguna(obj.getString("nama"), obj.getString("email"), obj.getString("no_hp"),
+                                obj.getString("peran"), obj.getString("alamat_url"), obj.getDouble("lng"),
+                                obj.getDouble("lat"))
+
                             if (obj.getString("peran") == "user") {
                                 Toast.makeText(this, "Login berhasil sebagai User", Toast.LENGTH_SHORT).show()
                                 // TODO: Arahkan ke UserMainActivity setelah logika POV User dibuat
+                                val intent = Intent(this, ActivityUserMainBinding::class.java)
+                                intent.putExtra("EXTRA_PENGGUNA", pengguna)
+                                startActivity(intent)
                             } else if (obj.getString("peran") == "tukang") {
                                 Toast.makeText(this, "Login berhasil sebagai Tukang", Toast.LENGTH_SHORT).show()
                                 // TODO: Arahkan ke TukangMainActivity setelah logika POV Tukang dibuat
+                                val intent = Intent(this, ActivityTukangMainBinding::class.java)
+                                intent.putExtra("EXTRA_PENGGUNA", pengguna)
+                                startActivity(intent)
                             }
                         } else {
                             Toast.makeText(this, "Email atau password salah", Toast.LENGTH_SHORT).show()

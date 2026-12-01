@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("kotlin-parcelize")
 }
 
 android {
@@ -39,6 +40,7 @@ android {
 dependencies {
     implementation("com.android.volley:volley:1.2.1")
     implementation("androidx.viewpager2:viewpager2:1.1.0")
+    implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.1.0")
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
