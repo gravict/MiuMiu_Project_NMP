@@ -47,9 +47,16 @@ class LoginActivity : AppCompatActivity() {
 
                         if (obj.getString("result") == "success") {
 
-                            val pengguna = Pengguna(obj.getString("nama"), obj.getString("email"), obj.getString("no_hp"),
-                                obj.getString("peran"), obj.getString("alamat_url"), obj.getDouble("lng"),
-                                obj.getDouble("lat"))
+                            val pengguna = Pengguna(
+                                obj.getInt("id"),
+                                obj.getString("nama"),
+                                obj.getString("email"),
+                                obj.getString("no_hp"),
+                                obj.getString("peran"),
+                                obj.getString("alamat_url"),
+                                obj.getDouble("lng"),
+                                obj.getDouble("lat")
+                            )
 
                             if (pengguna.peran == "user") {
                                 Toast.makeText(this, "Login berhasil sebagai User", Toast.LENGTH_SHORT).show()

@@ -18,6 +18,7 @@ import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
 import com.leonardo.miumiu_project_nmp.Adapter.TukangAdapter
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Tukang
@@ -80,6 +81,16 @@ class BerandaFragment : Fragment() {
         ambilDataTukang()
 
         binding.btnSearch.setOnClickListener {
+            ambilDataTukang()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (activity is UserMainActivity) {
+            val mainActivity = activity as UserMainActivity
+            user.nama = mainActivity.user.nama
+            binding.txtNamaUser.text = "Halo, " + user.nama
             ambilDataTukang()
         }
     }

@@ -4,13 +4,14 @@ import android.os.Parcel
 import android.os.Parcelable
 
 data class Pengguna(
-    val nama: String,
+    val id: Int,
+    var nama: String,
     val email: String,
-    val no_hp: String,
+    var no_hp: String,
     val peran: String,
-    val alamat_url: String,
-    val lng: Double,
-    val lat: Double
+    var alamat_url: String,
+    var lng: Double,
+    var lat: Double
 ) : Parcelable {
 
     override fun describeContents(): Int {
@@ -18,6 +19,7 @@ data class Pengguna(
     }
 
     override fun writeToParcel(dest: Parcel, flags: Int) {
+        dest.writeInt(id)
         dest.writeString(nama)
         dest.writeString(email)
         dest.writeString(no_hp)
@@ -28,6 +30,7 @@ data class Pengguna(
     }
 
     constructor(parcel: Parcel) : this(
+        parcel.readInt(),
         parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readString() ?: "",
