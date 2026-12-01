@@ -8,32 +8,139 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.android.volley.DefaultRetryPolicy
 import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import com.leonardo.miumiu_project_nmp.Class.Tukang
-import com.leonardo.miumiu_project_nmp.databinding.FragmentBerandaBinding
-import org.json.JSONObject
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Adapter.TukangAdapter
+import com.leonardo.miumiu_project_nmp.Class.Tukang
+import com.leonardo.miumiu_project_nmp.databinding.FragmentBerandaBinding
+import org.json.JSONObject
 
 class BerandaFragment : Fragment() {
     private lateinit var binding: FragmentBerandaBinding
     var listTukang: ArrayList<Tukang> = ArrayList()
-    var lat_user: Double = 1.0
-    var lng_user: Double = 1.0
+    var listKategori: ArrayList<String> = ArrayList()
+    var listUrutkan = arrayOf("Jarak Terdekat", "Tarif Termurah", "Rating Tertinggi")
+
+    var lat_user: Double = 0.0
+    var lng_user: Double = 0.0
     var nama: String = ""
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentBerandaBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val sharedFile = "Tukangku"
+        val shared: SharedPreferences? = context?.getSharedPreferences(
+            sharedFile, Context.MODE_PRIVATE
+        )
+        lat_user = shared?.getString("USER_LAT", "0.0")?.toDouble() ?: 0.0
+        lng_user = shared?.getString("USER_LNG", "0.0")?.toDouble() ?: 0.0
+        nama = shared?.getString("USER_NAME", "") ?: ""
+
+        binding.txtNamaUser.text = "Halo, " + nama
+
+        val adapterUrutkan = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            listUrutkan
+        )
+        adapterUrutkan.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerUrutkanTukang.adapter = adapterUrutkan
+
+        listKategori.clear()
+        listKategori.add("Semua Kategori")
+        val adapterKategori = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            listKategori
+        )
+        adapterKategori.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerFilterKategori.adapter = adapterKategori
+
+        ambilDataKategori()
         ambilDataTukang()
+
+        binding.btnSearch.setOnClickListener {
+            ambilDataTukang()
+        }
+    }
+
+    fun ambilDataKategori() {
+        val q = Volley.newRequestQueue(activity)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_kategori.php"
+
+        val stringRequest = StringRequest(
+            Request.Method.GET, url,
+            {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val arr = obj.getJSONArray("data")
+                    listKategori.clear()
+                    listKategori.add("Semua Kategori")
+
+                    for (i in 0 until arr.length()) {
+                        val kategori = arr.getJSONObject(i)
+                        listKategori.add(kategori.getString("nama_kategori"))
+                    }
+
+                    if (context != null) {
+                        val adapter = ArrayAdapter(
+                            requireContext(),
+                            android.R.layout.simple_spinner_item,
+                            listKategori
+                        )
+                        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                        binding.spinnerFilterKategori.adapter = adapter
+                    }
+                }
+            },
+            {
+                Log.e("apiresult", it.message.toString())
+                if (context != null) {
+                    Toast.makeText(requireContext(), "Gagal mengambil kategori", Toast.LENGTH_SHORT).show()
+                }
+            }
+        )
+        q.add(stringRequest)
     }
 
     fun ambilDataTukang() {
+        val filterNama = binding.etCariTukang.text.toString().trim()
+
+        var filterKategori = ""
+        val posisiKategori = binding.spinnerFilterKategori.selectedItemPosition
+        if (posisiKategori > 0 && posisiKategori < listKategori.size) {
+            filterKategori = listKategori[posisiKategori]
+        }
+
+        var urutkan = "jarak"
+        val posisiUrutkan = binding.spinnerUrutkanTukang.selectedItemPosition
+        if (posisiUrutkan == 1) {
+            urutkan = "harga"
+        } else if (posisiUrutkan == 2) {
+            urutkan = "rating"
+        }
+
+        var statusTukang = "semua"
+        if (binding.cbHanyaTersedia.isChecked) {
+            statusTukang = "1"
+        }
+
         val q = Volley.newRequestQueue(activity)
         val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_tukang.php"
         val stringRequest = object : StringRequest(
@@ -47,43 +154,32 @@ class BerandaFragment : Fragment() {
                     val data = obj.getJSONArray("data")
                     val sType = object : TypeToken<ArrayList<Tukang>>() {}.type
                     listTukang = Gson().fromJson(data.toString(), sType)
+
                     Log.d("apiresult", listTukang.toString())
                     updateList()
                 }
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
+                if (context != null) {
+                    Toast.makeText(requireContext(), "Gagal mengambil data tukang", Toast.LENGTH_SHORT).show()
+                }
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
-                var params = hashMapOf(
-                    "filter" to "",
-                    "urutkan" to "jarak",
-                    "status" to "semua",
+                val params = hashMapOf(
+                    "filterKategori" to filterKategori,
+                    "filterNama" to filterNama,
+                    "urutkan" to urutkan,
+                    "status" to statusTukang,
                     "lat_user" to lat_user.toString(),
                     "lng_user" to lng_user.toString()
                 )
-
                 return params
             }
         }
 
         q.add(stringRequest)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        var sharedFile = "Tukangku"
-        var shared: SharedPreferences? = context?.getSharedPreferences(
-            sharedFile, Context.MODE_PRIVATE
-        )
-        lat_user = shared?.getString("USER_LAT", "0.0")?.toDouble() ?: 0.0
-        lng_user = shared?.getString("USER_LNG", "0.0")?.toDouble() ?: 0.0
-        nama = shared?.getString("USER_NAME", "0.0") ?: ""
-
-        binding.txtNamaUser.text = "Halo, " + nama
-
-        ambilDataTukang()
     }
 
     fun updateList() {
@@ -95,24 +191,9 @@ class BerandaFragment : Fragment() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-
-    }
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        binding = FragmentBerandaBinding.inflate(inflater, container, false)
-        return binding.root
-    }
-
     companion object {
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
-            BerandaFragment().apply {
-
-            }
+            BerandaFragment()
     }
 }

@@ -30,6 +30,7 @@ class TukangAdapter(val listTukang: ArrayList<Tukang>):
             txtItemTukangNama.text = listTukang[position].nama
             if (listTukang[position].status_tersedia == 1) {
                 txtItemTukangStatus.text = "Tersedia"
+                cardTukang.isEnabled = true
             } else {
                 txtItemTukangStatus.text = "Tidak Tersedia"
                 cardTukang.isEnabled = false
