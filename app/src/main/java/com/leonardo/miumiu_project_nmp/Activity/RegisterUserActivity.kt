@@ -1,14 +1,10 @@
-package com.leonardo.miumiu_project_nmp
+package com.leonardo.miumiu_project_nmp.Activity
 
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
@@ -35,14 +31,14 @@ class RegisterUserActivity : AppCompatActivity() {
             val url = "https://ubaya.fun/hybrid/160424077/nmp/register.php"
 
             val stringRequest = object : StringRequest(
-                Request.Method.POST, url,
+                Method.POST, url,
                 Response.Listener<String> {
                     Log.d("apiresult", it)
 
                     val obj = JSONObject(it)
 
                     if (obj.getString("result") == "success") {
-                        Toast.makeText(this, "Register berhasil!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Register berhasil! Harap Login Kembali", Toast.LENGTH_LONG).show()
 
                         val intent = Intent(this, LoginActivity::class.java)
                         startActivity(intent)

@@ -38,6 +38,7 @@ android {
 }
 
 dependencies {
+    implementation("com.google.code.gson:gson:2.13.2")
     implementation("com.android.volley:volley:1.2.1")
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.1.0")

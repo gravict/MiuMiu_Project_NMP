@@ -1,4 +1,4 @@
-package com.leonardo.miumiu_project_nmp
+package com.leonardo.miumiu_project_nmp.Activity
 
 import android.R
 import android.content.Intent
@@ -6,17 +6,15 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.leonardo.miumiu_project_nmp.activity.LoginActivity
-import com.leonardo.miumiu_project_nmp.databinding.ActivityLoginBinding
 import com.leonardo.miumiu_project_nmp.databinding.ActivityRegisterTukangBinding
 import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.leonardo.miumiu_project_nmp.Class.Pengguna
+import com.leonardo.miumiu_project_nmp.activity.LoginActivity
+import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import org.json.JSONObject
 
 class RegisterTukangActivity : AppCompatActivity() {
@@ -44,8 +42,8 @@ class RegisterTukangActivity : AppCompatActivity() {
                     listKategori.add(kategori.getString("nama_kategori"))
                 }
 
-                val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, listKategori)
-                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                val adapter = ArrayAdapter(this, R.layout.simple_spinner_item, listKategori)
+                adapter.setDropDownViewResource(R.layout.simple_spinner_dropdown_item)
                 binding.spinnerRegTukangKategori.adapter = adapter
             },
             {
@@ -66,14 +64,14 @@ class RegisterTukangActivity : AppCompatActivity() {
             val url = "https://ubaya.fun/hybrid/160424077/nmp/register.php"
 
             val stringRequest = object : StringRequest(
-                Request.Method.POST, url,
+                Method.POST, url,
                 Response.Listener<String> {
                     Log.d("apiresult", it)
 
                     val obj = JSONObject(it)
 
                     if (obj.getString("result") == "success") {
-                        Toast.makeText(this, "Register tukang berhasil!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Register tukang berhasil! Harap Login Kembali", Toast.LENGTH_LONG).show()
 
                         val intent = Intent(this, LoginActivity::class.java)
                         startActivity(intent)

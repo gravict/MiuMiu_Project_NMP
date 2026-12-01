@@ -20,6 +20,12 @@
         android:textStyle="bold" />
 
     <!-- Card Pencarian & Filter -->
+    <TextView
+        android:id="@+id/txtNamaUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Halo, Leon" />
+
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -144,6 +150,12 @@
                 android:text="Hanya Tukang Tersedia"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Search" />
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

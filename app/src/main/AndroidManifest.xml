@@ -24,11 +24,19 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".RegisterUserActivity"
+            android:name=".Activity.RegisterUserActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".RegisterTukangActivity"
+            android:name=".Activity.RegisterTukangActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Activity.UserMainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Activity.TukangMainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
