@@ -68,7 +68,7 @@ class PekerjaanAktifFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-
+        ambilPesananAktif()
     }
 
     fun ambilPesananAktif() {

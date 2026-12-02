@@ -35,6 +35,8 @@ class PesananMasukFragment : Fragment() {
     lateinit var user: Pengguna
     private lateinit var tukang: Tukang
 
+    private var adaPesanan: Boolean = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -50,6 +52,41 @@ class PesananMasukFragment : Fragment() {
                 "DATA_TUKANG",
                 Tukang::class.java
             ) as Tukang
+        }
+
+        val q = Volley.newRequestQueue(requireContext())
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/cek_pesanan_aktif.php"
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    adaPesanan = obj.getBoolean("ada_pesanan")
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(
+                    requireContext(),
+                    "Gagal cek pesanan aktif",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "id_tukang" to user.id.toString()
+                )
+            }
+        }
+
+        q.add(stringRequest)
+
+        if (adaPesanan) {
+            binding.txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
+            binding.switchStatusTersedia.isEnabled = !adaPesanan
         }
     }
 
@@ -146,6 +183,14 @@ class PesananMasukFragment : Fragment() {
 
                     Log.d("apiresult", listPesananMasuk.toString())
                     updateList()
+
+                    if (listPesananMasuk.size == 0) {
+                        binding.txtKosongPesananMasuk.visibility = View.VISIBLE
+                        binding.rvPesananMasuk.visibility = View.GONE
+                    } else {
+                        binding.txtKosongPesananMasuk.visibility = View.GONE
+                        binding.rvPesananMasuk.visibility = View.VISIBLE
+                    }
                 }
             },
             Response.ErrorListener {
@@ -170,7 +215,11 @@ class PesananMasukFragment : Fragment() {
         with(binding.rvPesananMasuk) {
             layoutManager = lm
             setHasFixedSize(true)
-            adapter = PesananMasukAdapter(listPesananMasuk)
+            adapter = PesananMasukAdapter(listPesananMasuk,
+                binding.rvPesananMasuk,
+                binding.txtKosongPesananMasuk,
+                binding.switchStatusTersedia,
+                binding.txtStatusTersediaDesc)
         }
     }
 

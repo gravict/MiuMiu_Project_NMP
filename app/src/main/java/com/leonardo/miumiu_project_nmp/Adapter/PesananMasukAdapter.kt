@@ -1,16 +1,30 @@
 package com.leonardo.miumiu_project_nmp.Adapter
 
+import android.app.AlertDialog
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.android.volley.Response
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.leonardo.miumiu_project_nmp.Class.Pesanan
 import com.leonardo.miumiu_project_nmp.databinding.ItemPesananMasukBinding
+import org.json.JSONObject
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>) :
+class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
+                          val recyclerView: RecyclerView,
+                          val txtKosongPesananMasuk: TextView,
+                          val switchStatus: MaterialSwitch,
+                          val txtStatus: TextView) :
     RecyclerView.Adapter<PesananMasukAdapter.ViewHolder>() {
 
     class ViewHolder(val binding: ItemPesananMasukBinding) :
@@ -66,11 +80,125 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>) :
             }
 
             btnTerimaPesanan.setOnClickListener {
-//                onTerima(pesanan)
+                val q = Volley.newRequestQueue(holder.itemView.context)
+                val url = "https://ubaya.fun/hybrid/160424077/nmp/terima_pesanan.php"
+                val stringRequest = object : StringRequest(
+                    Method.POST, url,
+                    Response.Listener<String> {
+                        Log.d("apiresult", it)
+
+                        val obj = JSONObject(it)
+
+                        if (obj.getString("result") == "success") {
+                            Toast.makeText(
+                                holder.itemView.context,
+                                "Pesanan berhasil diterima",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            listPesanan.clear()
+
+                            recyclerView.adapter = PesananMasukAdapter(
+                                listPesanan,
+                                recyclerView,
+                                txtKosongPesananMasuk,
+                                switchStatus,
+                                txtStatus
+                            )
+
+                            if (listPesanan.isEmpty()) {
+                                switchStatus.isChecked = false
+                                switchStatus.isEnabled = false
+                                txtStatus.text = "Tidak menerima pesanan baru"
+                                txtKosongPesananMasuk.visibility = View.VISIBLE
+                                txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
+                                recyclerView.visibility = View.GONE
+                            }
+
+                        } else {
+                            Toast.makeText(
+                                holder.itemView.context,
+                                obj.getString("message"),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    Response.ErrorListener {
+                        Log.e("apiresult", it.message.toString())
+                        Toast.makeText(
+                            holder.itemView.context,
+                            "Gagal menghubungi server",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) {
+                    override fun getParams(): MutableMap<String, String> {
+                        return hashMapOf(
+                            "id_pesanan" to pesanan.id.toString(),
+                            "id_tukang" to pesanan.id_tukang.toString()
+                        )
+                    }
+                }
+
+                q.add(stringRequest)
             }
 
             btnTolakPesanan.setOnClickListener {
-//                onTolak(pesanan)
+                val q = Volley.newRequestQueue(holder.itemView.context)
+                val url = "https://ubaya.fun/hybrid/160424077/nmp/tolak_pesanan.php"
+                val stringRequest = object : StringRequest(
+                    Method.POST, url,
+                    Response.Listener<String> {
+                        Log.d("apiresult", it)
+
+                        val obj = JSONObject(it)
+
+                        if (obj.getString("result") == "success") {
+                            Toast.makeText(
+                                holder.itemView.context,
+                                "Pesanan berhasil ditolak",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            listPesanan.removeAt(holder.adapterPosition)
+                            recyclerView.adapter = PesananMasukAdapter(
+                                listPesanan,
+                                recyclerView,
+                                txtKosongPesananMasuk,
+                                switchStatus,
+                                txtStatus
+                            )
+
+                            if (listPesanan.isEmpty()) {
+                                txtKosongPesananMasuk.visibility = View.VISIBLE
+                                recyclerView.visibility = View.GONE
+                            }
+
+                        } else {
+                            Toast.makeText(
+                                holder.itemView.context,
+                                obj.getString("message"),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    Response.ErrorListener {
+                        Log.e("apiresult", it.message.toString())
+                        Toast.makeText(
+                            holder.itemView.context,
+                            "Gagal menghubungi server",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) {
+                    override fun getParams(): MutableMap<String, String> {
+                        return hashMapOf(
+                            "id_pesanan" to pesanan.id.toString()
+                        )
+                    }
+                }
+
+                q.add(stringRequest)
             }
         }
     }
