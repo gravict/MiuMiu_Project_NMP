@@ -3,25 +3,40 @@ package com.leonardo.miumiu_project_nmp.Fragment
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.os.BundleCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.android.volley.Request
+import com.android.volley.Response
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Activity.EditProfileTukangActivity
 import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
+import com.leonardo.miumiu_project_nmp.Adapter.RiwayatPekerjaanAdapter
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
+import com.leonardo.miumiu_project_nmp.Class.Pesanan
 import com.leonardo.miumiu_project_nmp.Class.Tukang
+import com.leonardo.miumiu_project_nmp.Class.Ulasan
 import com.leonardo.miumiu_project_nmp.R
 import com.leonardo.miumiu_project_nmp.activity.LoginActivity
 import com.leonardo.miumiu_project_nmp.databinding.FragmentProfilTukangBinding
+import org.json.JSONObject
 
 class ProfileTukangFragment : Fragment() {
     private lateinit var binding: FragmentProfilTukangBinding
     lateinit var user: Pengguna
     private lateinit var tukang: Tukang
+    var listRiwayat: ArrayList<Pesanan> = ArrayList()
+    var listUlasan: ArrayList<Ulasan> = ArrayList()
     val REQUEST_EDIT_PROFIL = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,6 +70,8 @@ class ProfileTukangFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         tampilkanProfil()
+        ambilRiwayatPekerjaan()
+        ambilUlasan()
 
         binding.btnEditProfilTukang.setOnClickListener {
             val intent = Intent(requireContext(), EditProfileTukangActivity::class.java)
@@ -75,6 +92,8 @@ class ProfileTukangFragment : Fragment() {
             user = mainActivity.user
             tukang = mainActivity.tukang
             tampilkanProfil()
+            ambilRiwayatPekerjaan()
+            ambilUlasan()
         }
     }
 
@@ -97,6 +116,102 @@ class ProfileTukangFragment : Fragment() {
 
                     tampilkanProfil()
                 }
+            }
+        }
+    }
+
+    fun ambilRiwayatPekerjaan() {
+        val q = Volley.newRequestQueue(activity)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_pesanan.php"
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val data = obj.getJSONArray("data")
+                    val sType = object : TypeToken<ArrayList<Pesanan>>() {}.type
+                    listRiwayat = Gson().fromJson(data.toString(), sType)
+
+                    var totalPendapatan = 0.0
+                    for (pesanan in listRiwayat) {
+                        totalPendapatan += pesanan.total_biaya
+                    }
+
+                    binding.txtTotalPendapatanTukang.text =
+                        "Rp ${String.format("%,.0f", totalPendapatan)}"
+                    binding.txtTotalPekerjaanSelesai.text =
+                        "${listRiwayat.size} Pekerjaan"
+
+                    updateListRiwayat()
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                if (context != null) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Gagal mengambil riwayat pekerjaan",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "id_tukang" to user.id.toString(),
+                    "status_pesanan" to "done"
+                )
+            }
+        }
+
+        q.add(stringRequest)
+    }
+
+    fun ambilUlasan() {
+        val q = Volley.newRequestQueue(activity)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_ulasan.php"
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val data = obj.getJSONArray("data")
+                    val sType = object : TypeToken<ArrayList<Ulasan>>() {}.type
+                    listUlasan = Gson().fromJson(data.toString(), sType)
+                    updateListRiwayat()
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "id_tukang" to user.id.toString()
+                )
+            }
+        }
+
+        q.add(stringRequest)
+    }
+
+    fun updateListRiwayat() {
+        if (listRiwayat.isEmpty()) {
+            binding.txtKosongRiwayatPekerjaan.visibility = View.VISIBLE
+            binding.rvRiwayatPekerjaan.visibility = View.GONE
+        } else {
+            binding.txtKosongRiwayatPekerjaan.visibility = View.GONE
+            binding.rvRiwayatPekerjaan.visibility = View.VISIBLE
+
+            val lm = LinearLayoutManager(activity)
+            with(binding.rvRiwayatPekerjaan) {
+                layoutManager = lm
+                setHasFixedSize(true)
+                adapter = RiwayatPekerjaanAdapter(listRiwayat, listUlasan)
             }
         }
     }

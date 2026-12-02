@@ -33,7 +33,7 @@ class EditProfileTukangActivity : AppCompatActivity() {
         binding.etEditTukangNoHp.setText(user.no_hp)
         binding.etEditTukangAlamatUrl.setText(user.alamat_url)
         binding.etEditTukangBio.setText(tukang.bio)
-        binding.etEditTukangTarif.setText(tukang.tarif_dasar.toLong().toString())
+        binding.etEditTukangTarif.setText(tukang.tarif_dasar.toInt().toString())
 
         binding.btnSimpanEditProfilTukang.setOnClickListener {
             simpanProfilTukang()
@@ -77,14 +77,24 @@ class EditProfileTukangActivity : AppCompatActivity() {
                         user.lng = obj.getDouble("new_lng")
                     }
 
-                    val tukangBaru = tukang.copy(
-                        nama = namaBaru,
-                        no_hp = noHpBaru,
-                        alamat_url = alamatUrlBaru,
-                        lat = user.lat,
-                        lng = user.lng,
-                        bio = bioBaru,
-                        tarif_dasar = tarifBaru
+                    val tukangBaru = Tukang(
+                        tukang.id_pengguna,
+                        tukang.id_tukang,
+                        tukang.id_kategori,
+                        namaBaru,
+                        tukang.email,
+                        noHpBaru,
+                        alamatUrlBaru,
+                        user.lng,
+                        user.lat,
+                        bioBaru,
+                        tukang.lama_pengalaman,
+                        tarifBaru,
+                        tukang.status_tersedia,
+                        tukang.rata_rata_rating,
+                        tukang.kategori_id,
+                        tukang.nama_kategori,
+                        tukang.jarak_km
                     )
 
                     Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
