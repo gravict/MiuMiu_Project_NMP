@@ -21,9 +21,11 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Activity.EditProfileTukangActivity
 import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
+import com.leonardo.miumiu_project_nmp.Adapter.PortofolioAdapter
 import com.leonardo.miumiu_project_nmp.Adapter.RiwayatPekerjaanAdapter
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Pesanan
+import com.leonardo.miumiu_project_nmp.Class.Portofolio
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.Class.Ulasan
 import com.leonardo.miumiu_project_nmp.R
@@ -35,6 +37,7 @@ class ProfileTukangFragment : Fragment() {
     private lateinit var binding: FragmentProfilTukangBinding
     lateinit var user: Pengguna
     private lateinit var tukang: Tukang
+    var listPortofolio: ArrayList<Portofolio> = ArrayList()
     var listRiwayat: ArrayList<Pesanan> = ArrayList()
     var listUlasan: ArrayList<Ulasan> = ArrayList()
     val REQUEST_EDIT_PROFIL = 1
@@ -70,6 +73,7 @@ class ProfileTukangFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         tampilkanProfil()
+        ambilPortofolio()
         ambilRiwayatPekerjaan()
         ambilUlasan()
 
@@ -92,6 +96,7 @@ class ProfileTukangFragment : Fragment() {
             user = mainActivity.user
             tukang = mainActivity.tukang
             tampilkanProfil()
+            ambilPortofolio()
             ambilRiwayatPekerjaan()
             ambilUlasan()
         }
@@ -116,6 +121,55 @@ class ProfileTukangFragment : Fragment() {
 
                     tampilkanProfil()
                 }
+            }
+        }
+    }
+
+    private fun ambilPortofolio() {
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_portofolio.php"
+        val q = Volley.newRequestQueue(activity)
+        val stringRequest = object : StringRequest(
+            Method.POST, url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val data = obj.getJSONArray("data")
+                    val sType = object : TypeToken<ArrayList<Portofolio>>() {}.type
+                    listPortofolio = Gson().fromJson(data.toString(), sType)
+
+                    Log.d("apiresult", listPortofolio.toString())
+                    updateListPortofolio()
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(activity, "Gagal mengambil data portofolio", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "id_profil_tukang" to tukang.id_tukang.toString()
+                )
+            }
+        }
+        q.add(stringRequest)
+    }
+
+    fun updateListPortofolio() {
+        if (listPortofolio.isEmpty()) {
+            binding.txtKosongProfilPortofolio.visibility = View.VISIBLE
+            binding.rvProfilPortofolio.visibility = View.GONE
+        } else {
+            binding.txtKosongProfilPortofolio.visibility = View.GONE
+            binding.rvProfilPortofolio.visibility = View.VISIBLE
+
+            val lm = LinearLayoutManager(activity)
+            with(binding.rvProfilPortofolio) {
+                layoutManager = lm
+                setHasFixedSize(true)
+                adapter = PortofolioAdapter(listPortofolio)
             }
         }
     }
