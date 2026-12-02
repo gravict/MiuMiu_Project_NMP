@@ -64,12 +64,14 @@ class LoginActivity : AppCompatActivity() {
                                 val intent = Intent(this, UserMainActivity::class.java)
                                 intent.putExtra("EXTRA_PENGGUNA", pengguna)
                                 startActivity(intent)
+                                finish()
                             } else if (pengguna.peran == "tukang") {
                                 Toast.makeText(this, "Login berhasil sebagai Tukang", Toast.LENGTH_SHORT).show()
                                 // TODO: Arahkan ke TukangMainActivity setelah logika POV Tukang dibuat
                                 val intent = Intent(this, TukangMainActivity::class.java)
                                 intent.putExtra("EXTRA_PENGGUNA", pengguna)
                                 startActivity(intent)
+                                finish()
                             }
                         } else {
                             Toast.makeText(this, "Email atau password salah", Toast.LENGTH_SHORT).show()

@@ -63,6 +63,15 @@
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="13sp" />
 
+            <TextView
+                android:id="@+id/txtUlasanDibuatPada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Dibuat pada 12 Desember 2026"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="10sp" />
+
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

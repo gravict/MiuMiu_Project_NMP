@@ -218,12 +218,12 @@
                         android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnCekLokasiBasecamp"
+                        android:id="@+id/btnCekLokasiTukang"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
                         android:layout_height="46dp"
                         android:layout_marginTop="14dp"
-                        android:text="Cek Lokasi Basecamp di Maps"
+                        android:text="Cek Lokasi Tukang di Maps"
                         app:icon="@drawable/ic_location" />
 
                 </LinearLayout>
