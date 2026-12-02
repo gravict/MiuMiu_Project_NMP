@@ -6,6 +6,7 @@ import android.os.Parcelable
 data class Tukang(
     val id_pengguna: Int,
     val id_tukang: Int,
+    val id_kategori: Int,
     val nama: String,
     val email: String,
     val no_hp: String,
@@ -29,6 +30,7 @@ data class Tukang(
     override fun writeToParcel(dest: Parcel, flags: Int) {
         dest.writeInt(id_pengguna)
         dest.writeInt(id_tukang)
+        dest.writeInt(id_kategori)
         dest.writeString(nama)
         dest.writeString(email)
         dest.writeString(no_hp)
@@ -46,6 +48,7 @@ data class Tukang(
     }
 
     constructor(parcel: Parcel) : this(
+        parcel.readInt(),
         parcel.readInt(),
         parcel.readInt(),
         parcel.readString() ?: "",
