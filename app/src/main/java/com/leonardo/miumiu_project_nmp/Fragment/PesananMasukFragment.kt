@@ -35,8 +35,6 @@ class PesananMasukFragment : Fragment() {
     lateinit var user: Pengguna
     private lateinit var tukang: Tukang
 
-    private var adaPesanan: Boolean = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -56,14 +54,23 @@ class PesananMasukFragment : Fragment() {
 
         val q = Volley.newRequestQueue(requireContext())
         val url = "https://ubaya.fun/hybrid/160424077/nmp/cek_pesanan_aktif.php"
+
         val stringRequest = object : StringRequest(
             Request.Method.POST,
             url,
-            Response.Listener<String> {
+            Response.Listener {
                 Log.d("apiresult", it)
                 val obj = JSONObject(it)
+
                 if (obj.getString("result") == "success") {
-                    adaPesanan = obj.getBoolean("ada_pesanan")
+                    var adaPesanan = obj.getInt("ada_pesanan")
+
+                    if (adaPesanan == 1) {
+                        binding.txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
+                        binding.switchStatusTersedia.isEnabled = false
+                    } else {
+                        binding.switchStatusTersedia.isEnabled = true
+                    }
                 }
             },
             Response.ErrorListener {
@@ -83,11 +90,6 @@ class PesananMasukFragment : Fragment() {
         }
 
         q.add(stringRequest)
-
-        if (adaPesanan) {
-            binding.txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
-            binding.switchStatusTersedia.isEnabled = !adaPesanan
-        }
     }
 
     override fun onCreateView(

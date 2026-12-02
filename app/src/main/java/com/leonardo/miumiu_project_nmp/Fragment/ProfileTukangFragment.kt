@@ -20,6 +20,7 @@ import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Activity.EditProfileTukangActivity
+import com.leonardo.miumiu_project_nmp.Activity.TambahPortofolioActivity
 import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import com.leonardo.miumiu_project_nmp.Adapter.PortofolioAdapter
 import com.leonardo.miumiu_project_nmp.Adapter.RiwayatPekerjaanAdapter
@@ -86,6 +87,12 @@ class ProfileTukangFragment : Fragment() {
 
         binding.btnLogoutTukang.setOnClickListener {
             konfirmasiLogout()
+        }
+
+        binding.btnTambahPortofolio.setOnClickListener {
+            var intent = Intent(activity, TambahPortofolioActivity::class.java)
+            intent.putExtra("EXTRA_TUKANG", tukang)
+            startActivity(intent)
         }
     }
 

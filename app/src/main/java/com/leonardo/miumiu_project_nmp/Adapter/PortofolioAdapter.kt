@@ -44,13 +44,14 @@ class PortofolioAdapter(val listPortofolio: ArrayList<Portofolio>) :
                 formatTampilan.format(it)
             } ?: portofolio.dibuat_pada)
 
+            val url = "https://ubaya.fun/hybrid/160424077/nmp/images/portofolio/"
             val builder = Picasso.Builder(holder.itemView.context)
             builder.listener { picasso, uri, exception ->
                 exception.printStackTrace()
             }
-            builder.build().load(portofolio.foto_sebelum_url)
+            builder.build().load(url + portofolio.foto_sebelum_url)
                 .into(imgPortofolioSebelum)
-            builder.build().load(portofolio.foto_sesudah_url)
+            builder.build().load(url + portofolio.foto_sesudah_url)
                 .into(imgPortofolioSesudah)
         }
     }

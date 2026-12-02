@@ -55,9 +55,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".Activity.TambahPortofolioActivity"
+            android:exported="false" />
+        <activity
             android:name=".Activity.TambahLaporanHarianActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -108,16 +108,16 @@
                     android:layout_marginTop="6dp"
                     android:background="?attr/colorSurfaceContainer"
                     android:contentDescription="Preview foto sebelum pengerjaan"
-                    android:scaleType="centerCrop" />
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAmbilFotoSebelum"
+                    android:id="@+id/btnFotoSebelum"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
                     android:layout_marginTop="8dp"
-                    android:text="Ambil Foto Sebelum (Kamera)"
-                    app:icon="@drawable/ic_camera" />
+                    android:text="Upload Foto Sebelum" />
 
                 <!-- Foto Sesudah (After) -->
                 <TextView
@@ -136,16 +136,16 @@
                     android:layout_marginTop="6dp"
                     android:background="?attr/colorSurfaceContainer"
                     android:contentDescription="Preview foto sesudah pengerjaan"
-                    android:scaleType="centerCrop" />
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAmbilFotoSesudah"
+                    android:id="@+id/btnFotoSesudah"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
                     android:layout_marginTop="8dp"
-                    android:text="Ambil Foto Sesudah (Kamera)"
-                    app:icon="@drawable/ic_camera" />
+                    android:text="Upload Foto Sesudah" />
 
                 <!-- Durasi & Estimasi Biaya -->
                 <LinearLayout
