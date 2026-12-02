@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.KeyEvent
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
@@ -83,6 +84,13 @@ class BookingActivity : AppCompatActivity() {
                 buatPesanan()
             }
         }
+
+        binding.etBookingDurasi.setOnFocusChangeListener { v, hasFocus ->
+            if(!hasFocus){
+                totalBiaya = binding.etBookingDurasi.text.toString().toInt() * tukang.tarif_dasar
+                binding.txtBookingTotalBiaya.text ="Rp ${String.format("%,.0f", totalBiaya)}"
+            }
+        }
     }
 
     fun buatPesanan(){
@@ -114,7 +122,7 @@ class BookingActivity : AppCompatActivity() {
             override fun getParams(): MutableMap<String, String> {
                 return hashMapOf(
                     "id_pelanggan" to user.id.toString(),
-                    "id_tukang" to tukang.id_tukang.toString(),
+                    "id_tukang" to tukang.id_pengguna.toString(),
                     "id_kategori" to tukang.id_kategori.toString(),
                     "tanggal_mulai" to tanggalMulai,
                     "estimasi_durasi_hari" to durasi,
