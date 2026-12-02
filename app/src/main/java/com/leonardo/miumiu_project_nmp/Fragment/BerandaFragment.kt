@@ -203,7 +203,7 @@ class BerandaFragment : Fragment() {
         with(binding.rvTukang) {
             layoutManager = lm
             setHasFixedSize(true)
-            adapter = TukangAdapter(listTukang)
+            adapter = TukangAdapter(listTukang, user)
         }
     }
 

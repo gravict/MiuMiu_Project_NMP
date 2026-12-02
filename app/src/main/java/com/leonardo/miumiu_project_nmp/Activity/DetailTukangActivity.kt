@@ -19,6 +19,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Adapter.PortofolioAdapter
 import com.leonardo.miumiu_project_nmp.Adapter.UlasanAdapter
+import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Portofolio
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.Class.Ulasan
@@ -29,6 +30,7 @@ import org.json.JSONObject
 class DetailTukangActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailTukangBinding
     private lateinit var tukang: Tukang
+    private lateinit var user: Pengguna
     var listPortofolio: ArrayList<Portofolio> = ArrayList()
     var listUlasan: ArrayList<Ulasan> = ArrayList()
 
@@ -39,6 +41,7 @@ class DetailTukangActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         tukang = intent.getParcelableExtra("EXTRA_TUKANG")!!
+        user = intent.getParcelableExtra("EXTRA_PENGGUNA")!!
 
         tampilkanDataTukang()
         ambilPortofolio()
@@ -174,10 +177,8 @@ class DetailTukangActivity : AppCompatActivity() {
             if (tukang.status_tersedia == 1) {
                 val intent = Intent(this, BookingActivity::class.java)
                 intent.putExtra("EXTRA_TUKANG", tukang)
+                intent.putExtra("EXTRA_PENGGUNA", user)
                 startActivity(intent)
-                finish()
-
-                // Nanti arahkan ke Activity pemesanan.
             } else {
                 Toast.makeText(
                     this,

@@ -24,100 +24,108 @@ class BookingActivity : AppCompatActivity() {
     private lateinit var binding: ActivityBookingBinding
     lateinit var user: Pengguna
     lateinit var tukang: Tukang
+    var tanggalMulai = ""
+    var alamat = ""
+    var deskripsi = ""
+    var durasi = ""
+    var metodeBayar = ""
+    var totalBiaya = 0.0
+    fun showDatePickerDialog() {
+        val calendar: Calendar = Calendar.getInstance()
+        val year: Int = calendar.get(Calendar.YEAR)
+        val month: Int = calendar.get(Calendar.MONTH)
+        val day: Int = calendar.get(Calendar.DAY_OF_MONTH)
 
+        val dp = DatePickerDialog(
+            this,
+            {_,selYear,selMonth,selDay ->
+                val selDate = Calendar.getInstance()
+                selDate.set(selYear,selMonth, selDay)
+                val format = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                val display = format.format(selDate.time)
+                binding.etBookingTanggalMulai.setText(display)
+            },
+            year,
+            month,
+            day
+        )
+        dp.show()
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityBookingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        fun showDatePickerDialog() {
-            val calendar: Calendar = Calendar.getInstance()
-            val year: Int = calendar.get(Calendar.YEAR)
-            val month: Int = calendar.get(Calendar.MONTH)
-            val day: Int = calendar.get(Calendar.DAY_OF_MONTH)
-
-            val dp = DatePickerDialog(
-                this,
-                {_,selYear,selMonth,selDay ->
-                    val selDate = Calendar.getInstance()
-                    selDate.set(selYear,selMonth, selDay)
-                    val format = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-                    val display = format.format(selDate.time)
-                    binding.etBookingTanggalMulai.setText(display)
-                },
-                year,
-                month,
-                day
-            )
-            dp.show()
-        }
+        user = intent.getParcelableExtra("EXTRA_PENGGUNA")!!
+        tukang = intent.getParcelableExtra("EXTRA_TUKANG")!!
 
         binding.etBookingTanggalMulai.setOnClickListener {
             showDatePickerDialog()
         }
 
         binding.btnKonfirmasiPesanan.setOnClickListener {
-            user = intent.getParcelableExtra("EXTRA_PENGGUNA")!!
-            tukang = intent.getParcelableExtra("EXTRA_TUKANG")!!
-            val tanggalMulai = binding.etBookingTanggalMulai.text.toString().trim()
-            val alamat = binding.etBookingAlamatKerja.text.toString().trim()
-            val deskripsi = binding.etBookingDeskripsi.text.toString().trim()
-            val durasi = binding.etBookingDurasi.text.toString().trim()
-            var metodeBayar = "";
+            tanggalMulai = binding.etBookingTanggalMulai.text.toString().trim()
+            alamat = binding.etBookingAlamatKerja.text.toString().trim()
+            deskripsi = binding.etBookingDeskripsi.text.toString().trim()
+            durasi = binding.etBookingDurasi.text.toString().trim()
+            metodeBayar = "";
             if (binding.rbBookingTunai.isChecked){
                 metodeBayar = "tunai"
             } else{
                 metodeBayar = "transfer"
             }
-            var totalBiaya: Double = binding.etBookingDurasi.text.toString().toInt() * tukang.tarif_dasar
+            totalBiaya = binding.etBookingDurasi.text.toString().toInt() * tukang.tarif_dasar
 
             if (tanggalMulai.isEmpty() || alamat.isEmpty() || deskripsi.isEmpty() || durasi.isEmpty() || metodeBayar.isEmpty()) {
                 Toast.makeText(this, "Seluruh data pesanan wajib diisi", Toast.LENGTH_SHORT).show()
             }
             else {
-                val q = Volley.newRequestQueue(this)
-                val url = "https://ubaya.fun/hybrid/160424077/nmp/buat_pesanan.php"
-
-                val stringRequest = object : StringRequest(
-                    Method.POST, url,
-                    Response.Listener<String> {
-                        Log.d("apiresult", it)
-
-                        val obj = JSONObject(it)
-
-                        if (obj.getString("result") == "success") {
-                            Toast.makeText(this, "Pesanan berhasil dibuat!", Toast.LENGTH_LONG).show()
-
-                            val intent = Intent(this, UserMainActivity::class.java)
-                            startActivity(intent)
-                            finish()
-
-                        } else {
-                            Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
-                        }
-                    },
-                    Response.ErrorListener {
-                        Log.e("apiresult", it.message.toString())
-                        Toast.makeText(this, "Gagal menghubungi server", Toast.LENGTH_SHORT).show()
-                    }
-                ) {
-                    override fun getParams(): MutableMap<String, String> {
-                        return hashMapOf(
-                            "id_pelanggan" to user.id.toString(),
-                            "id_tukang" to tukang.id_tukang.toString(),
-                            "id_kategori" to tukang.id_kategori.toString(),
-                            "tanggal_mulai" to tanggalMulai,
-                            "estimasi_durasi_hari" to durasi,
-                            "alamat_kerja" to alamat,
-                            "deskripsi_pekerjaan" to deskripsi,
-                            "total_biaya" to totalBiaya.toString(),
-                            "metode_pembayaran" to metodeBayar
-                        )
-                    }
-                }
-
-                q.add(stringRequest)
+                buatPesanan()
             }
         }
+    }
+
+    fun buatPesanan(){
+        val q = Volley.newRequestQueue(this)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/buat_pesanan.php"
+        val stringRequest = object : StringRequest(
+            Method.POST, url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+
+                val obj = JSONObject(it)
+
+                if (obj.getString("result") == "success") {
+                    Toast.makeText(this, "Pesanan berhasil dibuat!", Toast.LENGTH_LONG).show()
+
+                    val intent = Intent(this, UserMainActivity::class.java)
+                    startActivity(intent)
+                    finish()
+
+                } else {
+                    Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(this, "Gagal menghubungi server", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "id_pelanggan" to user.id.toString(),
+                    "id_tukang" to tukang.id_tukang.toString(),
+                    "id_kategori" to tukang.id_kategori.toString(),
+                    "tanggal_mulai" to tanggalMulai,
+                    "estimasi_durasi_hari" to durasi,
+                    "alamat_kerja" to alamat,
+                    "deskripsi_pekerjaan" to deskripsi,
+                    "total_biaya" to totalBiaya.toString(),
+                    "metode_pembayaran" to metodeBayar
+                )
+            }
+        }
+
+        q.add(stringRequest)
     }
 }

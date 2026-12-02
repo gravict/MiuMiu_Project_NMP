@@ -12,11 +12,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
 import com.leonardo.miumiu_project_nmp.Activity.DetailTukangActivity
 import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
+import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.R
 import com.leonardo.miumiu_project_nmp.databinding.ItemTukangBinding
 
-class TukangAdapter(val listTukang: ArrayList<Tukang>):
+class TukangAdapter(val listTukang: ArrayList<Tukang>, val user: Pengguna):
     RecyclerView.Adapter<TukangAdapter.TukangViewHolder>() {
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -52,6 +53,7 @@ class TukangAdapter(val listTukang: ArrayList<Tukang>):
             btnItemTukangDetail.setOnClickListener {
                 val intent = Intent(holder.itemView.context, DetailTukangActivity::class.java)
                 intent.putExtra("EXTRA_TUKANG", listTukang[position])
+                intent.putExtra("EXTRA_PENGGUNA", user)
                 holder.itemView.context.startActivity(intent)
             }
         }
