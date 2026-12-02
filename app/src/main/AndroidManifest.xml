@@ -50,6 +50,10 @@
         <activity
             android:name=".Activity.BookingActivity"
             android:exported="false" />
+        <activity
+            android:name=".Activity.EditProfileTukangActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
