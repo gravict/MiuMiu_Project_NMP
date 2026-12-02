@@ -19,6 +19,7 @@ data class Pesanan(
     val status_pesanan: String,
     val dibuat_pada: String,
     val nama_tukang: String,
+    val nama_pelanggan: String,
     val nama_kategori: String,
     val no_hp_tukang: String
 ) : Parcelable {
@@ -43,6 +44,7 @@ data class Pesanan(
         dest.writeString(status_pesanan)
         dest.writeString(dibuat_pada)
         dest.writeString(nama_tukang)
+        dest.writeString(nama_pelanggan)
         dest.writeString(nama_kategori)
         dest.writeString(no_hp_tukang)
     }
@@ -60,6 +62,7 @@ data class Pesanan(
         parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readInt(),
+        parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readString() ?: "",
