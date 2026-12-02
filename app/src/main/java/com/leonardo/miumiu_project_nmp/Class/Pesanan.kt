@@ -19,7 +19,8 @@ data class Pesanan(
     val status_pesanan: String,
     val dibuat_pada: String,
     val nama_tukang: String,
-    val nama_kategori: String
+    val nama_kategori: String,
+    val no_hp_tukang: String
 ) : Parcelable {
 
     override fun describeContents(): Int {
@@ -40,9 +41,10 @@ data class Pesanan(
         dest.writeString(status_pembayaran)
         dest.writeInt(persentase_progres)
         dest.writeString(status_pesanan)
-        dest.writeString(status_pesanan)
+        dest.writeString(dibuat_pada)
         dest.writeString(nama_tukang)
         dest.writeString(nama_kategori)
+        dest.writeString(no_hp_tukang)
     }
 
     constructor(parcel: Parcel) : this(
@@ -58,6 +60,7 @@ data class Pesanan(
         parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readInt(),
+        parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readString() ?: "",

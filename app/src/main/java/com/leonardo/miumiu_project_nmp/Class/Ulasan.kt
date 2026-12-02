@@ -8,5 +8,6 @@ class Ulasan(
     val id_tukang: Int,
     val rating: Int,
     val komentar: String,
-    val dibuat_pada: String
+    val dibuat_pada: String,
+    val deskripsi_pekerjaan: String
 )

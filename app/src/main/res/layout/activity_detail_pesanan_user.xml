@@ -24,6 +24,7 @@
             android:textStyle="bold" />
 
         <!-- Card Informasi Pesanan & Tukang -->
+
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -254,7 +255,25 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Card Progres Pekerjaan & Tombol ACC -->
+        <TextView
+            android:id="@+id/txtInfoStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Pesanan sudah diterima tukang. Harap tunggu konfirmasi tukang."
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:visibility="visible" />
+
+        <Button
+            android:id="@+id/btnLunasiPesanan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Lunasi Pesanan" />
+
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardProgress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -313,56 +332,39 @@
                     android:text="Silakan selesaikan pembayaran dan tunggu tukang menandai lunas sebelum mengonfirmasi pekerjaan selesai."
                     android:textColor="?attr/colorError"
                     android:textSize="12sp"
-                    android:visibility="gone" />
+                    android:visibility="visible" />
 
                 <!-- Muncul saat status waiting_approval -->
+                <TextView
+                    android:id="@+id/txtInfoMenungguSelesai"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Silakan menunggu tukang menandai lunas sebelum mengonfirmasi pekerjaan selesai."
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    android:visibility="visible" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAccSelesai"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="14dp"
                     android:text="Konfirmasi Pekerjaan Selesai"
-                    android:visibility="gone" />
+                    android:visibility="visible" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Laporan Harian Tukang -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Laporan Harian Tukang"
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="17sp"
-            android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/txtKosongLaporanHarian"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Belum ada laporan harian dari tukang."
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="13sp"
-            android:visibility="gone" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvLaporanHarianUser"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:nestedScrollingEnabled="false"
-            tools:listitem="@layout/item_laporan_harian" />
-
-        <!-- Form Rating & Ulasan (muncul setelah status done) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardFormUlasan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="12dp"
-            android:visibility="gone"
+            android:visibility="visible"
             app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
             app:cardCornerRadius="18dp"
             app:cardElevation="2dp"
@@ -448,14 +450,13 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Card Hasil Ulasan yang Sudah Dikirim -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardUlasanTerkirim"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="12dp"
-            android:visibility="gone"
+            android:visibility="visible"
             app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
@@ -511,6 +512,39 @@
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/txtJudulLaporan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Laporan Harian Tukang"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtKosongLaporanHarian"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Belum ada laporan harian dari tukang."
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="13sp"
+            android:visibility="visible" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLaporanHarianUser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            tools:listitem="@layout/item_laporan_harian" />
+
+        <!-- Form Rating & Ulasan (muncul setelah status done) -->
+
+        <!-- Card Hasil Ulasan yang Sudah Dikirim -->
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

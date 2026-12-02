@@ -1,5 +1,6 @@
 package com.leonardo.miumiu_project_nmp.Adapter
 
+import android.content.Intent
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
@@ -7,6 +8,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.leonardo.miumiu_project_nmp.Activity.DetailPesananUserActivity
+import com.leonardo.miumiu_project_nmp.Activity.DetailTukangActivity
 import com.leonardo.miumiu_project_nmp.Class.Pesanan
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.databinding.ItemPesananUserBinding
@@ -38,7 +41,7 @@ class PesananAdapter(val listPesanan: ArrayList<Pesanan>):
                 "rejected" -> "Ditolak"
                 "in_progress" -> "Sedang Dikerjakan"
                 "waiting_approval" -> "Menunggu Persetujuan"
-                "completed" -> "Selesai"
+                "done" -> "Selesai"
                 else -> pesanan.status_pesanan
             }
             val formatTanggal = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale("id", "ID"))
@@ -66,7 +69,9 @@ class PesananAdapter(val listPesanan: ArrayList<Pesanan>):
             txtItemPesananTotalBiaya.text = "Rp " + String.format("%,.0f", pesanan.total_biaya)
 
             btnItemPesananDetail.setOnClickListener {
-                // Aksi ketika tombol detail diklik
+                val intent = Intent(holder.itemView.context, DetailPesananUserActivity::class.java)
+                intent.putExtra("EXTRA_PESANAN", pesanan)
+                holder.itemView.context.startActivity(intent)
             }
         }
     }

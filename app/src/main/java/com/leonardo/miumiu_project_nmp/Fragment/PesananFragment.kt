@@ -15,6 +15,7 @@ import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
 import com.leonardo.miumiu_project_nmp.Adapter.PesananAdapter
 import com.leonardo.miumiu_project_nmp.Adapter.TukangAdapter
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
@@ -52,9 +53,22 @@ class PesananFragment : Fragment() {
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (activity is UserMainActivity) {
+            val mainActivity = activity as UserMainActivity
+            user.nama = mainActivity.user.nama
+            ambilDataPesanan()
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        ambilDataPesanan()
+    }
+
+    private fun ambilDataPesanan() {
         val q = Volley.newRequestQueue(activity)
         val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_pesanan.php"
         val stringRequest = object : StringRequest(
