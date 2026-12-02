@@ -13,9 +13,7 @@ import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Tukang
-import com.leonardo.miumiu_project_nmp.activity.LoginActivity
 import com.leonardo.miumiu_project_nmp.databinding.ActivityBookingBinding
-import com.leonardo.miumiu_project_nmp.databinding.ActivityLoginBinding
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -60,8 +58,24 @@ class BookingActivity : AppCompatActivity() {
         user = intent.getParcelableExtra("EXTRA_PENGGUNA")!!
         tukang = intent.getParcelableExtra("EXTRA_TUKANG")!!
 
+        binding.txtBookingNamaTukang.text = tukang.nama
+        binding.txtBookingKategori.text = tukang.nama_kategori
+        binding.txtBookingTarifDasar.text = "Tarif Dasar: Rp ${String.format("%,.0f", tukang.tarif_dasar)} / hari"
+        hitungTotalBiaya()
+
         binding.etBookingTanggalMulai.setOnClickListener {
             showDatePickerDialog()
+        }
+
+        binding.etBookingDurasi.setOnKeyListener { v, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
+                hitungTotalBiaya()
+            }
+            false
+        }
+
+        binding.btnHitungBiaya.setOnClickListener {
+            hitungTotalBiaya()
         }
 
         binding.btnKonfirmasiPesanan.setOnClickListener {
@@ -69,27 +83,32 @@ class BookingActivity : AppCompatActivity() {
             alamat = binding.etBookingAlamatKerja.text.toString().trim()
             deskripsi = binding.etBookingDeskripsi.text.toString().trim()
             durasi = binding.etBookingDurasi.text.toString().trim()
-            metodeBayar = "";
-            if (binding.rbBookingTunai.isChecked){
-                metodeBayar = "tunai"
-            } else{
-                metodeBayar = "transfer"
+            metodeBayar = if (binding.rbBookingTunai.isChecked) {
+                "tunai"
+            } else {
+                "transfer"
             }
-            totalBiaya = binding.etBookingDurasi.text.toString().toInt() * tukang.tarif_dasar
 
             if (tanggalMulai.isEmpty() || alamat.isEmpty() || deskripsi.isEmpty() || durasi.isEmpty() || metodeBayar.isEmpty()) {
                 Toast.makeText(this, "Seluruh data pesanan wajib diisi", Toast.LENGTH_SHORT).show()
-            }
-            else {
+            } else if (durasi.toInt() <= 0) {
+                Toast.makeText(this, "Durasi minimal 1 hari", Toast.LENGTH_SHORT).show()
+            } else {
+                hitungTotalBiaya()
                 buatPesanan()
             }
         }
+    }
 
-        binding.etBookingDurasi.setOnFocusChangeListener { v, hasFocus ->
-            if(!hasFocus){
-                totalBiaya = binding.etBookingDurasi.text.toString().toInt() * tukang.tarif_dasar
-                binding.txtBookingTotalBiaya.text ="Rp ${String.format("%,.0f", totalBiaya)}"
-            }
+    fun hitungTotalBiaya() {
+        val durasiText = binding.etBookingDurasi.text.toString().trim()
+        if (durasiText.isEmpty() || durasiText.toInt() <= 0) {
+            totalBiaya = 0.0
+            binding.txtBookingTotalBiaya.text = "Rp 0"
+            Toast.makeText(this, "Masukkan durasi minimal 1 hari", Toast.LENGTH_SHORT).show()
+        } else {
+            totalBiaya = durasiText.toInt() * tukang.tarif_dasar
+            binding.txtBookingTotalBiaya.text = "Rp ${String.format("%,.0f", totalBiaya)}"
         }
     }
 
@@ -107,6 +126,8 @@ class BookingActivity : AppCompatActivity() {
                     Toast.makeText(this, "Pesanan berhasil dibuat!", Toast.LENGTH_LONG).show()
 
                     val intent = Intent(this, UserMainActivity::class.java)
+                    intent.putExtra("EXTRA_PENGGUNA", user)
+                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                     startActivity(intent)
                     finish()
 
