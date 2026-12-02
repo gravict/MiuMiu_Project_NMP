@@ -54,6 +54,10 @@
             android:name=".Activity.EditProfileTukangActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Activity.TambahLaporanHarianActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
