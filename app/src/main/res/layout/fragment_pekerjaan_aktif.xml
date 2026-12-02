@@ -289,26 +289,16 @@
                             android:textSize="13sp"
                             app:icon="@drawable/ic_phone" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnPekerjaanBukaMaps"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:layout_width="0dp"
-                            android:layout_height="44dp"
-                            android:layout_marginStart="6dp"
-                            android:layout_weight="1"
-                            android:text="Buka Maps"
-                            android:textSize="13sp"
-                            app:icon="@drawable/ic_location" />
                     </LinearLayout>
 
                     <!-- Tombol Tandai Pembayaran Lunas -->
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnTandaiLunas"
+                        android:id="@+id/btnKonfirmasiLunas"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
                         android:layout_height="46dp"
                         android:layout_marginTop="10dp"
-                        android:text="Tandai Pembayaran Lunas"
+                        android:text="Konfirmasi Pembayaran Lunas"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -400,21 +390,14 @@
                                 android:paddingEnd="8dp" />
                         </com.google.android.material.card.MaterialCardView>
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnUpdateProgres"
-                            style="@style/Widget.Material3.Button.TonalButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="46dp"
-                            android:text="Update"
-                            android:textSize="13sp" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSelesaikanPekerjaan"
+                        android:id="@+id/btnUpdateProgress"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:layout_marginTop="14dp"
-                        android:text="Selesaikan Pekerjaan"
+                        android:text="Update Progress"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -426,6 +409,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:visibility="gone"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="2dp"
@@ -511,7 +495,8 @@
                 android:text="Riwayat Laporan Harian"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="17sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/txtKosongLaporanTukang"
@@ -530,6 +515,7 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="12dp"
                 android:nestedScrollingEnabled="false"
+                android:visibility="gone"
                 tools:listitem="@layout/item_laporan_harian" />
 
         </LinearLayout>

@@ -14,6 +14,7 @@ import com.leonardo.miumiu_project_nmp.Activity.RegisterTukangActivity
 import com.leonardo.miumiu_project_nmp.Activity.RegisterUserActivity
 import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
+import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.databinding.ActivityLoginBinding
 import com.leonardo.miumiu_project_nmp.databinding.ActivityTukangMainBinding
 import org.json.JSONObject
@@ -38,15 +39,12 @@ class LoginActivity : AppCompatActivity() {
             else {
                 val q = Volley.newRequestQueue(this)
                 val url = "https://ubaya.fun/hybrid/160424077/nmp/login.php"
-
                 val stringRequest = object : StringRequest(
                     Request.Method.POST, url,
                     Response.Listener<String> {
                         Log.d("apiresult", it)
                         val obj = JSONObject(it)
-
                         if (obj.getString("result") == "success") {
-
                             val pengguna = Pengguna(
                                 obj.getInt("id"),
                                 obj.getString("nama"),
@@ -57,7 +55,6 @@ class LoginActivity : AppCompatActivity() {
                                 obj.getDouble("lng"),
                                 obj.getDouble("lat")
                             )
-
                             if (pengguna.peran == "user") {
                                 Toast.makeText(this, "Login berhasil sebagai User", Toast.LENGTH_SHORT).show()
                                 // TODO: Arahkan ke UserMainActivity setelah logika POV User dibuat
@@ -66,10 +63,36 @@ class LoginActivity : AppCompatActivity() {
                                 startActivity(intent)
                                 finish()
                             } else if (pengguna.peran == "tukang") {
-                                Toast.makeText(this, "Login berhasil sebagai Tukang", Toast.LENGTH_SHORT).show()
-                                // TODO: Arahkan ke TukangMainActivity setelah logika POV Tukang dibuat
+                                val objTukang = obj.getJSONObject("profil_tukang")
+                                val tukang = Tukang(
+                                    pengguna.id,
+                                    objTukang.getInt("id_tukang"),
+                                    objTukang.getInt("kategori_id"),
+                                    pengguna.nama,
+                                    pengguna.email,
+                                    pengguna.no_hp,
+                                    pengguna.alamat_url,
+                                    pengguna.lng,
+                                    pengguna.lat,
+                                    objTukang.getString("bio"),
+                                    objTukang.getInt("lama_pengalaman"),
+                                    objTukang.getDouble("tarif_dasar"),
+                                    objTukang.getInt("status_tersedia"),
+                                    objTukang.getDouble("rata_rata_rating"),
+                                    objTukang.getInt("kategori_id"),
+                                    objTukang.getString("nama_kategori"),
+                                    0.0
+                                )
+
+                                Toast.makeText(
+                                    this,
+                                    "Login berhasil sebagai Tukang",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+
                                 val intent = Intent(this, TukangMainActivity::class.java)
                                 intent.putExtra("EXTRA_PENGGUNA", pengguna)
+                                intent.putExtra("EXTRA_TUKANG", tukang)
                                 startActivity(intent)
                                 finish()
                             }
