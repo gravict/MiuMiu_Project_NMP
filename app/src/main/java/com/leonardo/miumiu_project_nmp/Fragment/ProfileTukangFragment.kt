@@ -10,7 +10,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.core.content.ContextCompat
 import androidx.core.os.BundleCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
@@ -29,7 +28,6 @@ import com.leonardo.miumiu_project_nmp.Class.Pesanan
 import com.leonardo.miumiu_project_nmp.Class.Portofolio
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.Class.Ulasan
-import com.leonardo.miumiu_project_nmp.R
 import com.leonardo.miumiu_project_nmp.activity.LoginActivity
 import com.leonardo.miumiu_project_nmp.databinding.FragmentProfilTukangBinding
 import org.json.JSONObject
@@ -288,18 +286,6 @@ class ProfileTukangFragment : Fragment() {
             txtProfilTukangTarif.text = "Rp ${String.format("%,.0f", tukang.tarif_dasar)}"
             txtProfilTukangNoHp.text = user.no_hp
             txtProfilTukangAlamatUrl.text = user.alamat_url
-
-            if (tukang.status_tersedia == 1) {
-                txtProfilTukangStatus.text = "Tersedia"
-                txtProfilTukangStatus.setTextColor(
-                    ContextCompat.getColor(requireContext(), R.color.md_theme_primary)
-                )
-            } else {
-                txtProfilTukangStatus.text = "Tidak Tersedia"
-                txtProfilTukangStatus.setTextColor(
-                    ContextCompat.getColor(requireContext(), R.color.md_theme_error)
-                )
-            }
         }
     }
 

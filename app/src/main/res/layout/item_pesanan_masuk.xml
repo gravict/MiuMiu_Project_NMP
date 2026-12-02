@@ -22,7 +22,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Nama Pelanggan & Status -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -54,7 +53,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Tanggal Mulai & Estimasi Durasi -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -89,7 +87,6 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
-            <!-- Alamat Lokasi Kerja -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -107,7 +104,6 @@
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="13sp" />
 
-            <!-- Deskripsi Pekerjaan -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -125,7 +121,6 @@
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="13sp" />
 
-            <!-- Divider -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
@@ -133,7 +128,6 @@
                 android:layout_marginBottom="12dp"
                 android:background="?attr/colorOutlineVariant" />
 
-            <!-- Metode Pembayaran & Total Biaya -->
             <TextView
                 android:id="@+id/txtItemPesananMasukMetodeBayar"
                 android:layout_width="wrap_content"
@@ -152,7 +146,6 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Tombol Tolak & Terima -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

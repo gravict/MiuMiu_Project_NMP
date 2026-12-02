@@ -10,7 +10,6 @@
     android:paddingTop="16dp"
     android:paddingEnd="16dp">
 
-    <!-- Header -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -27,7 +26,6 @@
         android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="13sp" />
 
-    <!-- Status Ketersediaan Tukang -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -79,7 +77,6 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Sub-header Daftar Pesanan Masuk -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -90,7 +87,6 @@
         android:textSize="16sp"
         android:textStyle="bold" />
 
-    <!-- Pesan Kosong -->
     <TextView
         android:id="@+id/txtKosongPesananMasuk"
         android:layout_width="match_parent"
@@ -102,7 +98,6 @@
         android:textSize="14sp"
         android:visibility="gone" />
 
-    <!-- Daftar Pesanan Masuk -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPesananMasuk"
         android:layout_width="match_parent"

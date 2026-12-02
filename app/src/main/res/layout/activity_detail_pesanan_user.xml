@@ -14,7 +14,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -22,8 +21,6 @@
             android:textColor="?attr/colorPrimary"
             android:textSize="24sp"
             android:textStyle="bold" />
-
-        <!-- Card Informasi Pesanan & Tukang -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -89,7 +86,6 @@
                     android:layout_marginBottom="12dp"
                     android:background="?attr/colorOutlineVariant" />
 
-                <!-- Tanggal & Durasi -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -186,7 +182,6 @@
                     android:layout_marginBottom="12dp"
                     android:background="?attr/colorOutlineVariant" />
 
-                <!-- Pembayaran & Total Biaya -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -254,7 +249,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Card Progres Pekerjaan & Tombol ACC -->
         <TextView
             android:id="@+id/txtInfoStatus"
             android:layout_width="match_parent"
@@ -323,7 +317,6 @@
                     android:max="100"
                     android:progress="50" />
 
-                <!-- Muncul saat status waiting_approval tetapi status_pembayaran masih belum_bayar -->
                 <TextView
                     android:id="@+id/txtInfoMenungguPelunasan"
                     android:layout_width="match_parent"
@@ -334,7 +327,6 @@
                     android:textSize="12sp"
                     android:visibility="visible" />
 
-                <!-- Muncul saat status waiting_approval -->
                 <TextView
                     android:id="@+id/txtInfoMenungguSelesai"
                     android:layout_width="match_parent"
@@ -355,8 +347,6 @@
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <!-- Laporan Harian Tukang -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardFormUlasan"
@@ -541,10 +531,6 @@
             android:nestedScrollingEnabled="false"
             android:visibility="gone"
             tools:listitem="@layout/item_laporan_harian" />
-
-        <!-- Form Rating & Ulasan (muncul setelah status done) -->
-
-        <!-- Card Hasil Ulasan yang Sudah Dikirim -->
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

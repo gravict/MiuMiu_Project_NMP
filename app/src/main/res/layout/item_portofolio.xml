@@ -39,8 +39,6 @@
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="13sp" />
 
-            <!-- Foto Before & After -->
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -99,7 +97,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Info Durasi & Estimasi Biaya -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

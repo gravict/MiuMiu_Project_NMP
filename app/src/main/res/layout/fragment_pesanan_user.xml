@@ -9,7 +9,6 @@
     android:paddingTop="16dp"
     android:paddingEnd="16dp">
 
-    <!-- Header -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -18,7 +17,6 @@
         android:textSize="26sp"
         android:textStyle="bold" />
 
-    <!-- Pesan Kosong -->
     <TextView
         android:id="@+id/txtKosongPesananUser"
         android:layout_width="match_parent"
@@ -30,7 +28,6 @@
         android:textSize="14sp"
         android:visibility="gone" />
 
-    <!-- Daftar Pesanan User -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPesananUser"
         android:layout_width="match_parent"

@@ -91,7 +91,6 @@
                     android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:textSize="15sp" />
 
-                <!-- Foto Sebelum (Before) -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -119,7 +118,6 @@
                     android:layout_marginTop="8dp"
                     android:text="Upload Foto Sebelum" />
 
-                <!-- Foto Sesudah (After) -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -147,7 +145,6 @@
                     android:layout_marginTop="8dp"
                     android:text="Upload Foto Sesudah" />
 
-                <!-- Durasi & Estimasi Biaya -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

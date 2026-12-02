@@ -22,7 +22,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Nama Tukang & Status Pesanan -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -54,7 +53,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Kategori & Tanggal Mulai -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -89,7 +87,6 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
-            <!-- Deskripsi Singkat -->
             <TextView
                 android:id="@+id/txtItemPesananDeskripsi"
                 android:layout_width="match_parent"
@@ -101,7 +98,6 @@
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="13sp" />
 
-            <!-- ProgressBar Progres Pengerjaan -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -129,7 +125,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Divider -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
@@ -137,7 +132,6 @@
                 android:layout_marginBottom="12dp"
                 android:background="?attr/colorOutlineVariant" />
 
-            <!-- Total Biaya & Tombol Detail -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -13,7 +13,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -22,7 +21,6 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
-        <!-- Card Ringkasan Profil Tukang -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -42,57 +40,25 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_edittext"
-                        android:contentDescription="Foto profil tukang"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_person"
-                        app:tint="?attr/colorPrimary" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/txtProfilTukangNama"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Budi Santoso"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/txtProfilTukangEmail"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="budi@email.com"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="12sp" />
-                    </LinearLayout>
+                    android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/txtProfilTukangStatus"
+                        android:id="@+id/txtProfilTukangNama"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_edittext"
-                        android:paddingStart="10dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="10dp"
-                        android:paddingBottom="4dp"
-                        android:text="Tersedia"
-                        android:textColor="?attr/colorPrimary"
-                        android:textSize="11sp"
+                        android:text="Budi Santoso"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtProfilTukangEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="budi@email.com"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <TextView
@@ -121,7 +87,6 @@
                     android:layout_marginBottom="14dp"
                     android:background="?attr/colorOutlineVariant" />
 
-                <!-- Rating, Pengalaman, Tarif Dasar -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -261,7 +226,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Card Pendapatan & Jumlah Pekerjaan Selesai -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -330,7 +294,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Section Portofolio Before - After -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -376,7 +339,6 @@
             android:visibility="visible"
             tools:listitem="@layout/item_portofolio" />
 
-        <!-- Section Riwayat Pekerjaan Selesai -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -405,7 +367,6 @@
             android:visibility="visible"
             tools:listitem="@layout/item_riwayat_pekerjaan" />
 
-        <!-- Tombol Logout -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogoutTukang"
             style="@style/Widget.Material3.Button.OutlinedButton"

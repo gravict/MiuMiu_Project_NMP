@@ -13,7 +13,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -22,7 +21,6 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
-        <!-- Pesan Kosong saat tidak ada pekerjaan aktif -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardKosongPekerjaanAktif"
             android:layout_width="match_parent"
@@ -46,14 +44,12 @@
                 android:textSize="14sp" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Konten Utama Pekerjaan Aktif -->
         <LinearLayout
             android:id="@+id/layoutKontenPekerjaanAktif"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Card Informasi Pesanan & Pelanggan -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -118,7 +114,6 @@
                         android:layout_marginBottom="12dp"
                         android:background="?attr/colorOutlineVariant" />
 
-                    <!-- Tanggal & Durasi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -215,7 +210,6 @@
                         android:layout_marginBottom="12dp"
                         android:background="?attr/colorOutlineVariant" />
 
-                    <!-- Pembayaran & Total Biaya -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -271,7 +265,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Tombol WhatsApp & Google Maps -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -291,7 +284,6 @@
 
                     </LinearLayout>
 
-                    <!-- Tombol Tandai Pembayaran Lunas -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnKonfirmasiLunas"
                         style="@style/Widget.Material3.Button.TonalButton"
@@ -304,7 +296,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Card Update Progres & Selesaikan Pekerjaan -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -403,7 +394,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Section Laporan Harian Selesai -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
