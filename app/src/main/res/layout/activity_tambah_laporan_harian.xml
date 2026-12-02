@@ -52,7 +52,16 @@
                     android:layout_marginTop="6dp"
                     android:background="?attr/colorSurfaceContainer"
                     android:contentDescription="Preview foto laporan harian"
-                    android:scaleType="centerCrop" />
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <!-- Tampilan kamera CameraX -->
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/previewKamera"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAmbilFotoLaporan"
@@ -60,8 +69,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
                     android:layout_marginTop="10dp"
-                    android:text="Ambil Foto Progres (Kamera)"
+                    android:text="Buka Kamera"
                     app:icon="@drawable/ic_camera" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCaptureFoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Ambil Foto"
+                    android:visibility="gone" />
 
                 <TextView
                     android:layout_width="wrap_content"

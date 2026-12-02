@@ -41,12 +41,13 @@ class LaporanHarianAdapter(val listLaporanHarian: ArrayList<LaporanHarian>) :
             } ?: laporan.tanggal_laporan
             txtLaporanDeskripsi.text = laporan.deskripsi
 
+            val url = "https://ubaya.fun/hybrid/160424077/nmp/images/laporan/"
             val builder = Picasso.Builder(holder.itemView.context)
             builder.listener { picasso, uri, exception ->
                 exception.printStackTrace()
             }
 
-            builder.build().load(laporan.foto_progres_url)
+            builder.build().load(url + laporan.foto_progres_url)
                 .placeholder(android.R.drawable.ic_menu_gallery)
                 .error(android.R.drawable.ic_menu_report_image)
                 .into(imgLaporanFoto)

@@ -17,7 +17,10 @@ import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Activity.TambahLaporanHarianActivity
+import com.leonardo.miumiu_project_nmp.Adapter.LaporanHarianAdapter
+import com.leonardo.miumiu_project_nmp.Class.LaporanHarian
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Pesanan
 import com.leonardo.miumiu_project_nmp.Class.Tukang
@@ -33,6 +36,7 @@ class PekerjaanAktifFragment : Fragment() {
     lateinit var tukang: Tukang
     var listPersentase: ArrayList<Int> = ArrayList()
     var listLabelProgres: ArrayList<String> = ArrayList()
+    var listLaporanHarian: ArrayList<LaporanHarian> = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,6 +71,7 @@ class PekerjaanAktifFragment : Fragment() {
 
         binding.btnTambahLaporanHarian.setOnClickListener {
             val intent = Intent(requireContext(), TambahLaporanHarianActivity::class.java)
+            intent.putExtra("EXTRA_PESANAN", pesananAktif)
             startActivity(intent)
         }
 
@@ -95,14 +100,18 @@ class PekerjaanAktifFragment : Fragment() {
                 val obj = JSONObject(it)
                 if (obj.getString("result") == "success") {
                     val data = obj.getJSONArray("data")
-                    var pesananInProgress: Pesanan? = null
                     if (data.length() > 0) {
-                        pesananInProgress = Gson().fromJson(
+                        pesananAktif = Gson().fromJson(
                             data.getJSONObject(0).toString(),
                             Pesanan::class.java
                         )
+
+                        ambilLaporanHarian()
                     }
-                    ambilPesananWaitingApproval(pesananInProgress)
+
+                    ambilPesananWaitingApproval(
+                        if (data.length() > 0) pesananAktif else null
+                    )
                 }
             },
             Response.ErrorListener {
@@ -172,6 +181,46 @@ class PekerjaanAktifFragment : Fragment() {
                 )
                 return params
             }
+        }
+
+        q.add(stringRequest)
+    }
+
+    private fun ambilLaporanHarian() {
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_laporan_harian.php"
+        val q = Volley.newRequestQueue(activity)
+        val stringRequest = object : StringRequest(
+            Request.Method.POST, url,
+            { response ->
+                Log.d("apiresult", response)
+
+                val obj = JSONObject(response)
+
+                if (obj.getString("result") == "success") {
+                    val data = obj.getJSONArray("data")
+
+                    val sType = object : TypeToken<ArrayList<LaporanHarian>>() {}.type
+                    listLaporanHarian = Gson().fromJson(data.toString(), sType)
+
+                    tampilkanLaporanHarian()
+                    updateList()
+                }
+            },
+            { error ->
+                Log.e("apiresult", error.message.toString())
+                Toast.makeText(
+                    activity,
+                    "Gagal mengambil laporan harian",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+
+            return hashMapOf(
+                "id_pesanan" to pesananAktif.id.toString()
+            )
+        }
         }
 
         q.add(stringRequest)
@@ -457,12 +506,23 @@ class PekerjaanAktifFragment : Fragment() {
         q.add(stringRequest)
     }
 
+    private fun tampilkanLaporanHarian() {
+        if (listLaporanHarian.isEmpty()) {
+            binding.txtKosongLaporanTukang.visibility = View.VISIBLE
+            binding.rvLaporanHarianTukang.visibility = View.GONE
+        } else {
+            binding.txtKosongLaporanTukang.visibility = View.GONE
+            binding.rvLaporanHarianTukang.visibility = View.VISIBLE
+            binding.rvLaporanHarianTukang.adapter = LaporanHarianAdapter(listLaporanHarian)
+        }
+    }
+
     fun updateList() {
         val lm = LinearLayoutManager(activity)
         with(binding.rvLaporanHarianTukang) {
             layoutManager = lm
             setHasFixedSize(true)
-//            adapter = LaporanHarianAdapter(listPesananMasuk)
+            adapter = LaporanHarianAdapter(listLaporanHarian)
         }
     }
 
