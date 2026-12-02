@@ -172,11 +172,10 @@ class DetailTukangActivity : AppCompatActivity() {
 
         binding.btnPesanTukang.setOnClickListener {
             if (tukang.status_tersedia == 1) {
-                Toast.makeText(
-                    this,
-                    "Tukang dapat dipesan",
-                    Toast.LENGTH_SHORT
-                ).show()
+                val intent = Intent(this, BookingActivity::class.java)
+                intent.putExtra("EXTRA_TUKANG", tukang)
+                startActivity(intent)
+                finish()
 
                 // Nanti arahkan ke Activity pemesanan.
             } else {
