@@ -13,6 +13,7 @@ import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import com.leonardo.miumiu_project_nmp.Class.Pesanan
 import com.leonardo.miumiu_project_nmp.databinding.ItemPesananMasukBinding
 import org.json.JSONObject
@@ -107,8 +108,8 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
                             )
 
                             if (listPesanan.isEmpty()) {
-                                switchStatus.isChecked = false
                                 switchStatus.isEnabled = false
+                                switchStatus.isChecked = false
                                 txtStatus.text = "Tidak menerima pesanan baru"
                                 txtKosongPesananMasuk.visibility = View.VISIBLE
                                 txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."

@@ -61,7 +61,7 @@ class PesananAdapter(val listPesanan: ArrayList<Pesanan>):
             }
             val statusBayar = when (pesanan.status_pembayaran) {
                 "belum_bayar" -> "Belum Bayar"
-                "lunas" -> "Lunas"
+                "lunas", "selesai" -> "Lunas"
                 else -> pesanan.status_pembayaran
             }
             txtItemPesananPembayaran.text = "$metode • $statusBayar"

@@ -7,7 +7,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.os.BundleCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
@@ -15,17 +17,11 @@ import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Activity.TambahLaporanHarianActivity
-import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
-import com.leonardo.miumiu_project_nmp.Adapter.LaporanHarianAdapter
-import com.leonardo.miumiu_project_nmp.Adapter.PesananMasukAdapter
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Pesanan
 import com.leonardo.miumiu_project_nmp.Class.Tukang
-import com.leonardo.miumiu_project_nmp.R
 import com.leonardo.miumiu_project_nmp.databinding.FragmentPekerjaanAktifBinding
-import com.leonardo.miumiu_project_nmp.databinding.FragmentPesananMasukBinding
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -35,6 +31,8 @@ class PekerjaanAktifFragment : Fragment() {
     lateinit var pesananAktif: Pesanan
     lateinit var user: Pengguna
     lateinit var tukang: Tukang
+    var listPersentase: ArrayList<Int> = ArrayList()
+    var listLabelProgres: ArrayList<String> = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,6 +69,14 @@ class PekerjaanAktifFragment : Fragment() {
             val intent = Intent(requireContext(), TambahLaporanHarianActivity::class.java)
             startActivity(intent)
         }
+
+        binding.btnUpdateProgress.setOnClickListener {
+            cekDanUpdateProgress()
+        }
+
+        binding.btnKonfirmasiLunas.setOnClickListener {
+            konfirmasiPembayaranLunas()
+        }
     }
 
     override fun onResume() {
@@ -89,11 +95,64 @@ class PekerjaanAktifFragment : Fragment() {
                 val obj = JSONObject(it)
                 if (obj.getString("result") == "success") {
                     val data = obj.getJSONArray("data")
+                    var pesananInProgress: Pesanan? = null
                     if (data.length() > 0) {
-                        pesananAktif = Gson().fromJson(
+                        pesananInProgress = Gson().fromJson(
                             data.getJSONObject(0).toString(),
                             Pesanan::class.java
                         )
+                    }
+                    ambilPesananWaitingApproval(pesananInProgress)
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(activity, "Gagal mengambil data pesanan aktif", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = hashMapOf(
+                    "id_tukang" to user.id.toString(),
+                    "status_pesanan" to "in_progress"
+                )
+                return params
+            }
+        }
+
+        q.add(stringRequest)
+    }
+
+    fun ambilPesananWaitingApproval(pesananInProgress: Pesanan?) {
+        val q = Volley.newRequestQueue(activity)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_pesanan.php"
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val data = obj.getJSONArray("data")
+                    var pesananWaiting: Pesanan? = null
+                    if (data.length() > 0) {
+                        pesananWaiting = Gson().fromJson(
+                            data.getJSONObject(0).toString(),
+                            Pesanan::class.java
+                        )
+                    }
+
+                    if (pesananInProgress != null && pesananWaiting != null) {
+                        if (pesananInProgress.id >= pesananWaiting.id) {
+                            pesananAktif = pesananInProgress
+                        } else {
+                            pesananAktif = pesananWaiting
+                        }
+                        tampilkanPesananAktif()
+                    } else if (pesananInProgress != null) {
+                        pesananAktif = pesananInProgress
+                        tampilkanPesananAktif()
+                    } else if (pesananWaiting != null) {
+                        pesananAktif = pesananWaiting
                         tampilkanPesananAktif()
                     } else {
                         binding.cardKosongPekerjaanAktif.visibility = View.VISIBLE
@@ -103,15 +162,13 @@ class PekerjaanAktifFragment : Fragment() {
             },
             Response.ErrorListener {
                 Log.e("apiresult", it.message.toString())
-                if (context != null) {
-                    Toast.makeText(requireContext(), "Gagal mengambil data pesanan aktif", Toast.LENGTH_SHORT).show()
-                }
+                Toast.makeText(activity, "Gagal mengambil data pesanan aktif", Toast.LENGTH_SHORT).show()
             }
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = hashMapOf(
                     "id_tukang" to user.id.toString(),
-                    "status_pesanan" to "in_progress"
+                    "status_pesanan" to "waiting_approval"
                 )
                 return params
             }
@@ -185,12 +242,219 @@ class PekerjaanAktifFragment : Fragment() {
             // Update progres dan laporan hanya saat pekerjaan berlangsung
             val sedangDikerjakan = pesananAktif.status_pesanan == "in_progress"
 
+            setupSpinnerProgres()
+            spinnerPekerjaanProgres.isEnabled = sedangDikerjakan
+
             btnUpdateProgress.visibility =
                 if (sedangDikerjakan) View.VISIBLE else View.GONE
 
             btnTambahLaporanHarian.visibility =
                 if (sedangDikerjakan) View.VISIBLE else View.GONE
         }
+    }
+
+    fun setupSpinnerProgres() {
+        listPersentase.clear()
+        listLabelProgres.clear()
+
+        for (nilai in 0..100 step 10) {
+            if (nilai >= pesananAktif.persentase_progres) {
+                listPersentase.add(nilai)
+                if (nilai == 100) {
+                    listLabelProgres.add("100% (Selesai)")
+                } else {
+                    listLabelProgres.add("$nilai%")
+                }
+            }
+        }
+
+        val adapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            listLabelProgres
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerPekerjaanProgres.adapter = adapter
+    }
+
+    fun cekDanUpdateProgress() {
+        val posisi = binding.spinnerPekerjaanProgres.selectedItemPosition
+        val persentaseTerpilih = listPersentase[posisi]
+
+        if (persentaseTerpilih <= pesananAktif.persentase_progres) {
+            Toast.makeText(
+                activity,
+                "Pilih persentase progres lebih besar dari ${pesananAktif.persentase_progres}%",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        if (persentaseTerpilih == 100) {
+            val builder = AlertDialog.Builder(requireContext())
+            builder.setTitle("Konfirmasi Progres 100%?")
+            builder.setMessage("Progres 100% akan mengubah status pekerjaan menjadi menunggu persetujuan pelanggan.")
+            builder.setPositiveButton("Ya, Lanjutkan") { dialog, _ ->
+                kirimUpdateProgress(persentaseTerpilih)
+                dialog.dismiss()
+            }
+            builder.setNegativeButton("Batal") { dialog, _ ->
+                dialog.dismiss()
+            }
+            builder.create().show()
+        } else {
+            kirimUpdateProgress(persentaseTerpilih)
+        }
+    }
+
+    fun kirimUpdateProgress(persentaseBaru: Int) {
+        val q = Volley.newRequestQueue(activity)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/update_progress.php"
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val progresTerbaru = obj.getInt("persentase_progres")
+                    val statusTerbaru = obj.getString("status_pesanan")
+
+                    pesananAktif = Pesanan(
+                        pesananAktif.id,
+                        pesananAktif.id_pelanggan,
+                        pesananAktif.id_tukang,
+                        pesananAktif.id_kategori,
+                        pesananAktif.tanggal_mulai,
+                        pesananAktif.estimasi_durasi_hari,
+                        pesananAktif.alamat_kerja,
+                        pesananAktif.deskripsi_pekerjaan,
+                        pesananAktif.total_biaya,
+                        pesananAktif.metode_pembayaran,
+                        pesananAktif.status_pembayaran,
+                        progresTerbaru,
+                        statusTerbaru,
+                        pesananAktif.dibuat_pada,
+                        user.nama,
+                        pesananAktif.nama_pelanggan,
+                        pesananAktif.nama_kategori,
+                        user.no_hp,
+                        pesananAktif.no_hp_pelanggan
+                    )
+
+                    Toast.makeText(
+                        activity,
+                        obj.getString("message"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    tampilkanPesananAktif()
+                } else {
+                    Toast.makeText(
+                        activity,
+                        obj.getString("message"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(
+                    activity,
+                    "Gagal memperbarui progres pekerjaan",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = hashMapOf(
+                    "id_pesanan" to pesananAktif.id.toString(),
+                    "persentase_progres" to persentaseBaru.toString()
+                )
+                return params
+            }
+        }
+
+        q.add(stringRequest)
+    }
+
+    fun konfirmasiPembayaranLunas() {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setTitle("Konfirmasi Pembayaran Lunas")
+        builder.setMessage("Apakah pembayaran dari pelanggan sudah Anda terima?")
+        builder.setPositiveButton("Ya, Sudah Lunas") { dialog, _ ->
+            kirimKonfirmasiLunas()
+            dialog.dismiss()
+        }
+        builder.setNegativeButton("Batal") { dialog, _ ->
+            dialog.dismiss()
+        }
+        builder.create().show()
+    }
+
+    fun kirimKonfirmasiLunas() {
+        val q = Volley.newRequestQueue(activity)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/konfirmasi_lunas.php"
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    pesananAktif = Pesanan(
+                        pesananAktif.id,
+                        pesananAktif.id_pelanggan,
+                        pesananAktif.id_tukang,
+                        pesananAktif.id_kategori,
+                        pesananAktif.tanggal_mulai,
+                        pesananAktif.estimasi_durasi_hari,
+                        pesananAktif.alamat_kerja,
+                        pesananAktif.deskripsi_pekerjaan,
+                        pesananAktif.total_biaya,
+                        pesananAktif.metode_pembayaran,
+                        "selesai",
+                        pesananAktif.persentase_progres,
+                        pesananAktif.status_pesanan,
+                        pesananAktif.dibuat_pada,
+                        user.nama,
+                        pesananAktif.nama_pelanggan,
+                        pesananAktif.nama_kategori,
+                        user.no_hp,
+                        pesananAktif.no_hp_pelanggan
+                    )
+
+                    Toast.makeText(
+                        activity,
+                        obj.getString("message"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    tampilkanPesananAktif()
+                } else {
+                    Toast.makeText(
+                        activity,
+                        obj.getString("message"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(
+                    activity,
+                    "Gagal mengonfirmasi pembayaran",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = hashMapOf(
+                    "id_pesanan" to pesananAktif.id.toString()
+                )
+                return params
+            }
+        }
+
+        q.add(stringRequest)
     }
 
     fun updateList() {

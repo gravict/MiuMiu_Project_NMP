@@ -34,6 +34,7 @@ class PesananMasukFragment : Fragment() {
     var listPesananMasuk: ArrayList<Pesanan> = ArrayList()
     lateinit var user: Pengguna
     private lateinit var tukang: Tukang
+    private var adaPesanan: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,45 +52,6 @@ class PesananMasukFragment : Fragment() {
                 Tukang::class.java
             ) as Tukang
         }
-
-        val q = Volley.newRequestQueue(requireContext())
-        val url = "https://ubaya.fun/hybrid/160424077/nmp/cek_pesanan_aktif.php"
-
-        val stringRequest = object : StringRequest(
-            Request.Method.POST,
-            url,
-            Response.Listener {
-                Log.d("apiresult", it)
-                val obj = JSONObject(it)
-
-                if (obj.getString("result") == "success") {
-                    var adaPesanan = obj.getInt("ada_pesanan")
-
-                    if (adaPesanan == 1) {
-                        binding.txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
-                        binding.switchStatusTersedia.isEnabled = false
-                    } else {
-                        binding.switchStatusTersedia.isEnabled = true
-                    }
-                }
-            },
-            Response.ErrorListener {
-                Log.e("apiresult", it.message.toString())
-                Toast.makeText(
-                    requireContext(),
-                    "Gagal cek pesanan aktif",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-        ) {
-            override fun getParams(): MutableMap<String, String> {
-                return hashMapOf(
-                    "id_tukang" to user.id.toString()
-                )
-            }
-        }
-
-        q.add(stringRequest)
     }
 
     override fun onCreateView(
@@ -113,8 +75,10 @@ class PesananMasukFragment : Fragment() {
         }
 
         binding.switchStatusTersedia.setOnCheckedChangeListener { _, isChecked ->
-            val status = if (isChecked) 1 else 0
-            updateStatusTukang(status)
+            if (binding.switchStatusTersedia.isEnabled && !adaPesanan) {
+                val status = if (isChecked) 1 else 0
+                updateStatusTukang(status)
+            }
         }
     }
 
@@ -124,8 +88,53 @@ class PesananMasukFragment : Fragment() {
             val mainActivity = activity as TukangMainActivity
             user.nama = mainActivity.user.nama
             binding.txtNamaTukang.text = "Halo, " + user.nama
-            ambilPesananMasuk()
+            cekPesananAktif()
         }
+    }
+
+    fun cekPesananAktif() {
+        val q = Volley.newRequestQueue(activity)
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/cek_pesanan_aktif.php"
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val statusAda = obj.get("ada_pesanan").toString()
+                    adaPesanan = (statusAda == "1" || statusAda == "true")
+                    if (adaPesanan) {
+                        binding.switchStatusTersedia.isEnabled = false
+                        binding.switchStatusTersedia.isChecked = false
+                        binding.txtStatusTersediaDesc.text = "Tidak menerima pesanan baru"
+                        binding.txtKosongPesananMasuk.visibility = View.VISIBLE
+                        binding.txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
+                        binding.rvPesananMasuk.visibility = View.GONE
+                    } else {
+                        binding.switchStatusTersedia.isEnabled = true
+                        binding.txtKosongPesananMasuk.text = "Belum ada pesanan masuk."
+                        ambilPesananMasuk()
+                    }
+                }
+            },
+            Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(
+                    activity,
+                    "Gagal cek pesanan aktif",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "id_tukang" to user.id.toString()
+                )
+            }
+        }
+
+        q.add(stringRequest)
     }
 
     fun updateStatusTukang(status: Int){
