@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.android.volley.Request
+import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
@@ -90,6 +91,47 @@ class DetailPesananUserActivity : AppCompatActivity() {
 
             startActivity(intent)
         }
+        binding.fabRefreshDetailPesanan.setOnClickListener {
+            ambilDetailPesananTerbaru()
+            ambilLaporanHarian()
+            cekUlasan()
+        }
+    }
+
+    private fun ambilDetailPesananTerbaru() {
+        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_pesanan.php"
+        val q = Volley.newRequestQueue(this)
+        val stringRequest = object : StringRequest(
+            Request.Method.POST,
+            url,
+            Response.Listener<String> {
+                Log.d("apiresult", it)
+                val obj = JSONObject(it)
+                if (obj.getString("result") == "success") {
+                    val data = obj.getJSONArray("data")
+                    if (data.length() > 0) {
+                        pesanan = Gson().fromJson(
+                            data.getJSONObject(0).toString(),
+                            Pesanan::class.java
+                        )
+
+                    }
+                    tampilkanDetailPesanan()
+                }
+            },
+                Response.ErrorListener {
+                Log.e("apiresult", it.message.toString())
+                Toast.makeText(this, "Gagal mengambil data pesanan terbaru", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return hashMapOf(
+                    "id_pelanggan" to pesanan.id_pelanggan.toString(),
+                    "id_pesanan" to pesanan.id.toString(),
+                )
+            }
+        }
+        q.add(stringRequest)
     }
 
     fun setupSpinner() {

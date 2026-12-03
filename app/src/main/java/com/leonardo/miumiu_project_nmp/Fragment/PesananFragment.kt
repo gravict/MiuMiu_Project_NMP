@@ -66,6 +66,10 @@ class PesananFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         ambilDataPesanan()
+
+        binding.fabRefreshPesananUser.setOnClickListener {
+            ambilDataPesanan()
+        }
     }
 
     private fun ambilDataPesanan() {

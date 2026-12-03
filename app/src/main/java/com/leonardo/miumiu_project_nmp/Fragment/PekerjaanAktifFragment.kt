@@ -112,6 +112,10 @@ class PekerjaanAktifFragment : Fragment() {
 
             startActivity(intent)
         }
+
+        binding.fabRefreshPekerjaanAktif.setOnClickListener {
+            ambilPesananAktif()
+        }
     }
 
     override fun onResume() {
