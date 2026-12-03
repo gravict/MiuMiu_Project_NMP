@@ -59,8 +59,6 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
 
             txtItemPesananMasukDurasi.text = "Estimasi: ${pesanan.estimasi_durasi_hari} Hari"
 
-            txtItemPesananMasukAlamat.text = pesanan.alamat_kerja
-
             txtItemPesananMasukDeskripsi.text = pesanan.deskripsi_pekerjaan
 
             txtItemPesananMasukMetodeBayar.text =

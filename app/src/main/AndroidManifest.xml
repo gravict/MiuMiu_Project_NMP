@@ -48,7 +48,7 @@
             android:name=".Activity.DetailTukangActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
+       <activity
             android:name=".Activity.DetailPesananUserActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
