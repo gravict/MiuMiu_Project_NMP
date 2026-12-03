@@ -1,197 +1,292 @@
--- MySQL Workbench Forward Engineering
+-- phpMyAdmin SQL Dump
+-- version 5.2.1deb3
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost:3306
+-- Generation Time: Dec 03, 2026 at 03:24 PM
+-- Server version: 8.0.46-0ubuntu0.24.04.5
+-- PHP Version: 8.3.6
 
-SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
-SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
-SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
-
--- -----------------------------------------------------
--- Schema mydb
--- -----------------------------------------------------
--- -----------------------------------------------------
--- Schema db_jasa_tukang
--- -----------------------------------------------------
-
--- -----------------------------------------------------
--- Schema db_jasa_tukang
--- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `db_jasa_tukang` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ;
-USE `db_jasa_tukang` ;
-
--- -----------------------------------------------------
--- Table `db_jasa_tukang`.`kategori`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `db_jasa_tukang`.`kategori` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `nama_kategori` VARCHAR(50) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE INDEX `nama_kategori` (`nama_kategori` ASC) VISIBLE)
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
 
--- -----------------------------------------------------
--- Table `db_jasa_tukang`.`pengguna`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `db_jasa_tukang`.`pengguna` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `nama` VARCHAR(100) NOT NULL,
-  `email` VARCHAR(100) NOT NULL,
-  `no_hp` VARCHAR(20) NOT NULL,
-  `password` VARCHAR(255) NOT NULL,
-  `peran` ENUM('user', 'tukang') NOT NULL,
-  `alamat_url` TEXT NULL DEFAULT NULL,
-  `lng` DECIMAL(10,7) NULL DEFAULT NULL,
-  `lat` DECIMAL(10,7) NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE INDEX `email` (`email` ASC) VISIBLE)
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
+--
+-- Database: `hybrid_160424077`
+--
 
--- -----------------------------------------------------
--- Table `db_jasa_tukang`.`pesanan`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `db_jasa_tukang`.`pesanan` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `id_pelanggan` INT(11) NOT NULL,
-  `id_tukang` INT(11) NOT NULL,
-  `id_kategori` INT(11) NOT NULL,
-  `tanggal_mulai` DATE NOT NULL,
-  `estimasi_durasi_hari` INT(11) NULL DEFAULT 1,
-  `alamat_kerja` TEXT NOT NULL,
-  `deskripsi_pekerjaan` TEXT NOT NULL,
-  `total_biaya` DECIMAL(12,2) NOT NULL,
-  `metode_pembayaran` ENUM('tunai', 'transfer') NOT NULL,
-  `status_pembayaran` ENUM('belum_bayar', 'lunas') NULL DEFAULT 'belum_bayar',
-  `persentase_progres` INT(11) NULL DEFAULT 0,
-  `status_pesanan` ENUM('pending', 'rejected', 'in_progress', 'waiting_approval', 'done') NULL DEFAULT 'pending',
-  `dibuat_pada` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  INDEX `idx_pesanan_pelanggan` (`id_pelanggan` ASC) VISIBLE,
-  INDEX `idx_pesanan_tukang` (`id_tukang` ASC) VISIBLE,
-  INDEX `idx_pesanan_kategori` (`id_kategori` ASC) VISIBLE,
-  INDEX `idx_pesanan_status` (`status_pesanan` ASC) VISIBLE,
-  INDEX `idx_pesanan_tanggal` (`tanggal_mulai` ASC) VISIBLE,
-  CONSTRAINT `fk_pesanan_kategori`
-    FOREIGN KEY (`id_kategori`)
-    REFERENCES `db_jasa_tukang`.`kategori` (`id`),
-  CONSTRAINT `fk_pesanan_pelanggan`
-    FOREIGN KEY (`id_pelanggan`)
-    REFERENCES `db_jasa_tukang`.`pengguna` (`id`),
-  CONSTRAINT `fk_pesanan_tukang`
-    FOREIGN KEY (`id_tukang`)
-    REFERENCES `db_jasa_tukang`.`pengguna` (`id`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+-- --------------------------------------------------------
 
+--
+-- Table structure for table `kategori`
+--
 
--- -----------------------------------------------------
--- Table `db_jasa_tukang`.`laporan_harian`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `db_jasa_tukang`.`laporan_harian` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `id_pesanan` INT(11) NOT NULL,
-  `foto_progres_url` VARCHAR(255) NOT NULL,
-  `deskripsi` TEXT NOT NULL,
-  `tanggal_laporan` DATE NOT NULL,
-  PRIMARY KEY (`id`),
-  INDEX `idx_laporan_pesanan` (`id_pesanan` ASC) VISIBLE,
-  INDEX `idx_laporan_tanggal` (`tanggal_laporan` ASC) VISIBLE,
-  CONSTRAINT `fk_laporan_pesanan`
-    FOREIGN KEY (`id_pesanan`)
-    REFERENCES `db_jasa_tukang`.`pesanan` (`id`)
-    ON DELETE CASCADE)
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+CREATE TABLE `kategori` (
+  `id` int NOT NULL,
+  `nama_kategori` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- --------------------------------------------------------
 
--- -----------------------------------------------------
--- Table `db_jasa_tukang`.`profil_tukang`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `db_jasa_tukang`.`profil_tukang` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `id_pengguna` INT(11) NOT NULL,
-  `bio` TEXT NULL DEFAULT NULL,
-  `lama_pengalaman` INT(11) NULL DEFAULT 0,
-  `tarif_dasar` DECIMAL(12,2) NOT NULL,
-  `status_tersedia` TINYINT(1) NULL DEFAULT 1,
-  `rata_rata_rating` DECIMAL(3,2) NULL DEFAULT 0.00,
-  `kategori_id` INT(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE INDEX `id_pengguna` (`id_pengguna` ASC) VISIBLE,
-  INDEX `fk_profil_tukang_kategori1_idx` (`kategori_id` ASC) VISIBLE,
-  CONSTRAINT `fk_profil_pengguna`
-    FOREIGN KEY (`id_pengguna`)
-    REFERENCES `db_jasa_tukang`.`pengguna` (`id`)
-    ON DELETE CASCADE,
-  CONSTRAINT `fk_profil_tukang_kategori1`
-    FOREIGN KEY (`kategori_id`)
-    REFERENCES `db_jasa_tukang`.`kategori` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+--
+-- Table structure for table `laporan_harian`
+--
 
+CREATE TABLE `laporan_harian` (
+  `id` int NOT NULL,
+  `id_pesanan` int NOT NULL,
+  `foto_progres_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `deskripsi` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tanggal_laporan` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- -----------------------------------------------------
--- Table `db_jasa_tukang`.`portofolio`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `db_jasa_tukang`.`portofolio` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `id_profil_tukang` INT(11) NOT NULL,
-  `judul` VARCHAR(150) NOT NULL,
-  `deskripsi` TEXT NULL DEFAULT NULL,
-  `foto_sebelum_url` VARCHAR(255) NOT NULL,
-  `foto_sesudah_url` VARCHAR(255) NOT NULL,
-  `durasi_hari` INT(11) NULL DEFAULT 1,
-  `estimasi_biaya` DECIMAL(12,2) NOT NULL,
-  `dibuat_pada` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  INDEX `idx_portofolio_profil` (`id_profil_tukang` ASC) VISIBLE,
-  CONSTRAINT `fk_portofolio_profil`
-    FOREIGN KEY (`id_profil_tukang`)
-    REFERENCES `db_jasa_tukang`.`profil_tukang` (`id`)
-    ON DELETE CASCADE)
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+-- --------------------------------------------------------
 
+--
+-- Table structure for table `pengguna`
+--
 
--- -----------------------------------------------------
--- Table `db_jasa_tukang`.`ulasan`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `db_jasa_tukang`.`ulasan` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `id_pesanan` INT(11) NOT NULL,
-  `id_pelanggan` INT(11) NOT NULL,
-  `id_tukang` INT(11) NOT NULL,
-  `rating` INT(11) NOT NULL,
-  `komentar` TEXT NULL DEFAULT NULL,
-  `dibuat_pada` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  UNIQUE INDEX `id_pesanan` (`id_pesanan` ASC) VISIBLE,
-  INDEX `idx_ulasan_pelanggan` (`id_pelanggan` ASC) VISIBLE,
-  INDEX `idx_ulasan_tukang` (`id_tukang` ASC) VISIBLE,
-  CONSTRAINT `fk_ulasan_pelanggan`
-    FOREIGN KEY (`id_pelanggan`)
-    REFERENCES `db_jasa_tukang`.`pengguna` (`id`),
-  CONSTRAINT `fk_ulasan_pesanan`
-    FOREIGN KEY (`id_pesanan`)
-    REFERENCES `db_jasa_tukang`.`pesanan` (`id`)
-    ON DELETE CASCADE,
-  CONSTRAINT `fk_ulasan_tukang`
-    FOREIGN KEY (`id_tukang`)
-    REFERENCES `db_jasa_tukang`.`pengguna` (`id`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+CREATE TABLE `pengguna` (
+  `id` int NOT NULL,
+  `nama` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `no_hp` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `peran` enum('user','tukang') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `alamat_url` text COLLATE utf8mb4_unicode_ci,
+  `lat` decimal(10,7) DEFAULT NULL,
+  `lng` decimal(10,7) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- --------------------------------------------------------
 
-SET SQL_MODE=@OLD_SQL_MODE;
-SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
-SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+--
+-- Table structure for table `pesanan`
+--
+
+CREATE TABLE `pesanan` (
+  `id` int NOT NULL,
+  `id_pelanggan` int NOT NULL,
+  `id_tukang` int NOT NULL,
+  `id_kategori` int NOT NULL,
+  `tanggal_mulai` date NOT NULL,
+  `estimasi_durasi_hari` int DEFAULT '1',
+  `alamat_kerja` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `deskripsi_pekerjaan` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `total_biaya` decimal(12,2) NOT NULL,
+  `metode_pembayaran` enum('tunai','transfer') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status_pembayaran` enum('belum_bayar','lunas','selesai') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'belum_bayar',
+  `persentase_progres` int DEFAULT '0',
+  `status_pesanan` enum('pending','rejected','in_progress','waiting_approval','done') COLLATE utf8mb4_unicode_ci DEFAULT 'pending',
+  `lat` decimal(10,7) DEFAULT NULL,
+  `lng` decimal(10,7) DEFAULT NULL,
+  `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `portofolio`
+--
+
+CREATE TABLE `portofolio` (
+  `id` int NOT NULL,
+  `id_profil_tukang` int NOT NULL,
+  `judul` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `deskripsi` text COLLATE utf8mb4_unicode_ci,
+  `foto_sebelum_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `foto_sesudah_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `durasi_hari` int DEFAULT '1',
+  `estimasi_biaya` decimal(12,2) NOT NULL,
+  `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `profil_tukang`
+--
+
+CREATE TABLE `profil_tukang` (
+  `id` int NOT NULL,
+  `id_pengguna` int NOT NULL,
+  `bio` text COLLATE utf8mb4_unicode_ci,
+  `lama_pengalaman` int DEFAULT '0',
+  `tarif_dasar` decimal(12,2) NOT NULL,
+  `status_tersedia` tinyint(1) DEFAULT '1',
+  `rata_rata_rating` decimal(3,2) DEFAULT '0.00',
+  `kategori_id` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `ulasan`
+--
+
+CREATE TABLE `ulasan` (
+  `id` int NOT NULL,
+  `id_pesanan` int NOT NULL,
+  `id_pelanggan` int NOT NULL,
+  `id_tukang` int NOT NULL,
+  `rating` int NOT NULL,
+  `komentar` text COLLATE utf8mb4_unicode_ci,
+  `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `kategori`
+--
+ALTER TABLE `kategori`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nama_kategori` (`nama_kategori`);
+
+--
+-- Indexes for table `laporan_harian`
+--
+ALTER TABLE `laporan_harian`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_laporan_pesanan` (`id_pesanan`),
+  ADD KEY `idx_laporan_tanggal` (`tanggal_laporan`);
+
+--
+-- Indexes for table `pengguna`
+--
+ALTER TABLE `pengguna`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indexes for table `pesanan`
+--
+ALTER TABLE `pesanan`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_pesanan_pelanggan` (`id_pelanggan`),
+  ADD KEY `idx_pesanan_tukang` (`id_tukang`),
+  ADD KEY `idx_pesanan_kategori` (`id_kategori`),
+  ADD KEY `idx_pesanan_status` (`status_pesanan`),
+  ADD KEY `idx_pesanan_tanggal` (`tanggal_mulai`);
+
+--
+-- Indexes for table `portofolio`
+--
+ALTER TABLE `portofolio`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_portofolio_profil` (`id_profil_tukang`);
+
+--
+-- Indexes for table `profil_tukang`
+--
+ALTER TABLE `profil_tukang`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `id_pengguna` (`id_pengguna`),
+  ADD KEY `fk_profil_tukang_kategori1_idx` (`kategori_id`);
+
+--
+-- Indexes for table `ulasan`
+--
+ALTER TABLE `ulasan`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `id_pesanan` (`id_pesanan`),
+  ADD KEY `idx_ulasan_pelanggan` (`id_pelanggan`),
+  ADD KEY `idx_ulasan_tukang` (`id_tukang`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `kategori`
+--
+ALTER TABLE `kategori`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `laporan_harian`
+--
+ALTER TABLE `laporan_harian`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `pengguna`
+--
+ALTER TABLE `pengguna`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `pesanan`
+--
+ALTER TABLE `pesanan`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `portofolio`
+--
+ALTER TABLE `portofolio`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `profil_tukang`
+--
+ALTER TABLE `profil_tukang`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `ulasan`
+--
+ALTER TABLE `ulasan`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `laporan_harian`
+--
+ALTER TABLE `laporan_harian`
+  ADD CONSTRAINT `fk_laporan_pesanan` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `pesanan`
+--
+ALTER TABLE `pesanan`
+  ADD CONSTRAINT `fk_pesanan_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id`),
+  ADD CONSTRAINT `fk_pesanan_pelanggan` FOREIGN KEY (`id_pelanggan`) REFERENCES `pengguna` (`id`),
+  ADD CONSTRAINT `fk_pesanan_tukang` FOREIGN KEY (`id_tukang`) REFERENCES `pengguna` (`id`);
+
+--
+-- Constraints for table `portofolio`
+--
+ALTER TABLE `portofolio`
+  ADD CONSTRAINT `fk_portofolio_profil` FOREIGN KEY (`id_profil_tukang`) REFERENCES `profil_tukang` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `profil_tukang`
+--
+ALTER TABLE `profil_tukang`
+  ADD CONSTRAINT `fk_profil_pengguna` FOREIGN KEY (`id_pengguna`) REFERENCES `pengguna` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_profil_tukang_kategori1` FOREIGN KEY (`kategori_id`) REFERENCES `kategori` (`id`);
+
+--
+-- Constraints for table `ulasan`
+--
+ALTER TABLE `ulasan`
+  ADD CONSTRAINT `fk_ulasan_pelanggan` FOREIGN KEY (`id_pelanggan`) REFERENCES `pengguna` (`id`),
+  ADD CONSTRAINT `fk_ulasan_pesanan` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_ulasan_tukang` FOREIGN KEY (`id_tukang`) REFERENCES `pengguna` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
