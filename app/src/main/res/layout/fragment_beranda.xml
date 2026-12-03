@@ -22,7 +22,9 @@
         android:id="@+id/txtNamaUser"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Halo, Leon" />
+        android:text="Halo, Leon"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="13sp" />
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
