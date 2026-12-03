@@ -16,7 +16,7 @@ import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.databinding.ActivityLoginBinding
-import com.leonardo.miumiu_project_nmp.databinding.ActivityTukangMainBinding
+import com.leonardo.miumiu_project_nmp.helper.ValidasiHelper
 import org.json.JSONObject
 
 
@@ -35,8 +35,9 @@ class LoginActivity : AppCompatActivity() {
 
             if (email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Email dan password wajib diisi", Toast.LENGTH_SHORT).show()
-            }
-            else {
+            } else if (!ValidasiHelper.isEmailValid(email)) {
+                Toast.makeText(this, "Format email tidak valid", Toast.LENGTH_SHORT).show()
+            } else {
                 val q = Volley.newRequestQueue(this)
                 val url = "https://ubaya.fun/hybrid/160424077/nmp/login.php"
                 val stringRequest = object : StringRequest(

@@ -13,6 +13,7 @@ import com.android.volley.toolbox.Volley
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.databinding.ActivityEditProfilTukangBinding
+import com.leonardo.miumiu_project_nmp.helper.ValidasiHelper
 import org.json.JSONObject
 
 class EditProfileTukangActivity : AppCompatActivity() {
@@ -49,6 +50,15 @@ class EditProfileTukangActivity : AppCompatActivity() {
 
         if (namaBaru.isEmpty() || noHpBaru.isEmpty() || alamatUrlBaru.isEmpty() || bioBaru.isEmpty() || tarifText.isEmpty()) {
             Toast.makeText(this, "Semua data wajib diisi", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!ValidasiHelper.isLinkGoogleMaps(alamatUrlBaru)) {
+            Toast.makeText(
+                this,
+                "Alamat harus berupa link Google Maps (contoh: https://maps.app.goo.gl/...)",
+                Toast.LENGTH_LONG
+            ).show()
             return
         }
 

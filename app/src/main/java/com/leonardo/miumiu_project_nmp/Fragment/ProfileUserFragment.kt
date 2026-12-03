@@ -18,6 +18,7 @@ import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.activity.LoginActivity
 import com.leonardo.miumiu_project_nmp.databinding.FragmentProfilUserBinding
+import com.leonardo.miumiu_project_nmp.helper.ValidasiHelper
 import org.json.JSONObject
 
 class ProfileUserFragment : Fragment() {
@@ -69,6 +70,15 @@ class ProfileUserFragment : Fragment() {
 
         if (namaBaru.isEmpty() || noHpBaru.isEmpty() || alamatUrlBaru.isEmpty()) {
             Toast.makeText(requireContext(), "Semua data wajib diisi", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!ValidasiHelper.isLinkGoogleMaps(alamatUrlBaru)) {
+            Toast.makeText(
+                requireContext(),
+                "Alamat harus berupa link Google Maps (contoh: https://maps.app.goo.gl/...)",
+                Toast.LENGTH_LONG
+            ).show()
             return
         }
 

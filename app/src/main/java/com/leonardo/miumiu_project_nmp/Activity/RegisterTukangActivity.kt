@@ -15,6 +15,7 @@ import com.android.volley.toolbox.Volley
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.activity.LoginActivity
 import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
+import com.leonardo.miumiu_project_nmp.helper.ValidasiHelper
 import org.json.JSONObject
 
 class RegisterTukangActivity : AppCompatActivity() {
@@ -60,61 +61,83 @@ class RegisterTukangActivity : AppCompatActivity() {
         }
 
         binding.btnRegisterTukang.setOnClickListener {
-            val q = Volley.newRequestQueue(this)
-            val url = "https://ubaya.fun/hybrid/160424077/nmp/register.php"
+            val nama = binding.etRegTukangNama.text.toString().trim()
+            val email = binding.etRegTukangEmail.text.toString().trim()
+            val noHp = binding.etRegTukangNoHp.text.toString().trim()
+            val password = binding.etRegTukangPassword.text.toString()
+            val alamatUrl = binding.etRegTukangAlamatUrl.text.toString().trim()
+            val bio = binding.etRegTukangBio.text.toString().trim()
+            val pengalaman = binding.etRegTukangPengalaman.text.toString().trim()
+            val tarif = binding.etRegTukangTarif.text.toString().trim()
 
-            val stringRequest = object : StringRequest(
-                Method.POST, url,
-                Response.Listener<String> {
-                    Log.d("apiresult", it)
+            if (nama.isEmpty() || email.isEmpty() || noHp.isEmpty() || password.isEmpty() ||
+                alamatUrl.isEmpty() || bio.isEmpty() || pengalaman.isEmpty() || tarif.isEmpty()
+            ) {
+                Toast.makeText(this, "Semua data wajib diisi", Toast.LENGTH_SHORT).show()
+            } else if (!ValidasiHelper.isEmailValid(email)) {
+                Toast.makeText(this, "Format email tidak valid", Toast.LENGTH_SHORT).show()
+            } else if (!ValidasiHelper.isLinkGoogleMaps(alamatUrl)) {
+                Toast.makeText(
+                    this,
+                    "Alamat harus berupa link Google Maps (contoh: https://maps.app.goo.gl/...)",
+                    Toast.LENGTH_LONG
+                ).show()
+            } else if (listIdKategori.isEmpty()) {
+                Toast.makeText(this, "Kategori belum termuat", Toast.LENGTH_SHORT).show()
+            } else {
+                val q = Volley.newRequestQueue(this)
+                val url = "https://ubaya.fun/hybrid/160424077/nmp/register.php"
 
-                    val obj = JSONObject(it)
+                val stringRequest = object : StringRequest(
+                    Method.POST, url,
+                    Response.Listener<String> {
+                        Log.d("apiresult", it)
 
-                    if (obj.getString("result") == "success") {
-                        Toast.makeText(this, "Register tukang berhasil! Harap Login Kembali", Toast.LENGTH_LONG).show()
+                        val obj = JSONObject(it)
 
-                        val intent = Intent(this, LoginActivity::class.java)
-                        startActivity(intent)
-                        finish()
-                    } else {
+                        if (obj.getString("result") == "success") {
+                            Toast.makeText(this, "Register tukang berhasil! Harap Login Kembali", Toast.LENGTH_LONG).show()
+
+                            val intent = Intent(this, LoginActivity::class.java)
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            Toast.makeText(
+                                this,
+                                obj.getString("message"),
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    Response.ErrorListener {
+                        Log.e("apiresult", it.message.toString())
                         Toast.makeText(
                             this,
-                            obj.getString("message"),
+                            "Gagal menghubungi server",
                             Toast.LENGTH_SHORT
                         ).show()
                     }
-                },
-                Response.ErrorListener {
-                    Log.e("apiresult", it.message.toString())
-                    Toast.makeText(
-                        this,
-                        "Gagal menghubungi server",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                ) {
+                    override fun getParams(): MutableMap<String, String> {
+                        return hashMapOf(
+                            "nama" to nama,
+                            "email" to email,
+                            "no_hp" to noHp,
+                            "password" to password,
+                            "peran" to "tukang",
+                            "alamat_url" to alamatUrl,
+                            "bio" to bio,
+                            "lama_pengalaman" to pengalaman,
+                            "tarif_dasar" to tarif,
+                            "status_tersedia" to "1",
+                            "rata_rata_rating" to "0",
+                            "kategori_id" to listIdKategori[binding.spinnerRegTukangKategori.selectedItemPosition]
+                        )
+                    }
                 }
-            ) {
-                override fun getParams(): MutableMap<String, String> {
-                    return hashMapOf(
-                        // Data pengguna
-                        "nama" to binding.etRegTukangNama.text.toString(),
-                        "email" to binding.etRegTukangEmail.text.toString(),
-                        "no_hp" to binding.etRegTukangNoHp.text.toString(),
-                        "password" to binding.etRegTukangPassword.text.toString(),
-                        "peran" to "tukang",
-                        "alamat_url" to binding.etRegTukangAlamatUrl.text.toString(),
 
-                        // Data profil tukang
-                        "bio" to binding.etRegTukangBio.text.toString(),
-                        "lama_pengalaman" to binding.etRegTukangPengalaman.text.toString(),
-                        "tarif_dasar" to binding.etRegTukangTarif.text.toString(),
-                        "status_tersedia" to "1",
-                        "rata_rata_rating" to "0",
-                        "kategori_id" to listIdKategori[binding.spinnerRegTukangKategori.selectedItemPosition]
-                    )
-                }
+                q.add(stringRequest)
             }
-
-            q.add(stringRequest)
         }
     }
 }

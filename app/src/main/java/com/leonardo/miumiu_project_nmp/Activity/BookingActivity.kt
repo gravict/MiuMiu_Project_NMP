@@ -14,6 +14,7 @@ import com.android.volley.toolbox.Volley
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.databinding.ActivityBookingBinding
+import com.leonardo.miumiu_project_nmp.helper.ValidasiHelper
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -91,6 +92,12 @@ class BookingActivity : AppCompatActivity() {
 
             if (tanggalMulai.isEmpty() || alamat.isEmpty() || deskripsi.isEmpty() || durasi.isEmpty() || metodeBayar.isEmpty()) {
                 Toast.makeText(this, "Seluruh data pesanan wajib diisi", Toast.LENGTH_SHORT).show()
+            } else if (!ValidasiHelper.isLinkGoogleMaps(alamat)) {
+                Toast.makeText(
+                    this,
+                    "Alamat lokasi kerja harus berupa link Google Maps (contoh: https://maps.app.goo.gl/...)",
+                    Toast.LENGTH_LONG
+                ).show()
             } else if (durasi.toInt() <= 0) {
                 Toast.makeText(this, "Durasi minimal 1 hari", Toast.LENGTH_SHORT).show()
             } else {
