@@ -65,6 +65,12 @@ class DetailPesananUserActivity : AppCompatActivity() {
         binding.btnKirimUlasan.setOnClickListener {
             kirimUlasan()
         }
+        binding.btnLokasiKerja.setOnClickListener {
+            val uri = Uri.parse(pesanan.alamat_kerja)
+
+            val intent = Intent(Intent.ACTION_VIEW, uri)
+            startActivity(intent)
+        }
         binding.btnHubungiTukangWa.setOnClickListener {
             val nomor = pesanan.no_hp_tukang.replaceFirst("^0".toRegex(), "62")
                 .replace(Regex("[^0-9]"), "")
@@ -121,7 +127,6 @@ class DetailPesananUserActivity : AppCompatActivity() {
             txtDetailPesananTanggal.text = formatTanggal(pesanan.tanggal_mulai)
             txtDetailPesananDurasi.text = "${pesanan.estimasi_durasi_hari} Hari"
 
-            txtDetailPesananAlamat.text = pesanan.alamat_kerja
             txtDetailPesananDeskripsi.text = pesanan.deskripsi_pekerjaan
             txtDetailPesananMetodeBayar.text =
                 "${when (pesanan.metode_pembayaran) {

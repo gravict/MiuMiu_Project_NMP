@@ -1,6 +1,7 @@
 package com.leonardo.miumiu_project_nmp.Fragment
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -19,6 +20,7 @@ import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Activity.TambahLaporanHarianActivity
+import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import com.leonardo.miumiu_project_nmp.Adapter.LaporanHarianAdapter
 import com.leonardo.miumiu_project_nmp.Class.LaporanHarian
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
@@ -82,10 +84,22 @@ class PekerjaanAktifFragment : Fragment() {
         binding.btnKonfirmasiLunas.setOnClickListener {
             konfirmasiPembayaranLunas()
         }
+
+        binding.btnLokasiKerja.setOnClickListener {
+            val uri = Uri.parse(pesananAktif.alamat_kerja)
+
+            val intent = Intent(Intent.ACTION_VIEW, uri)
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {
         super.onResume()
+        if (activity is TukangMainActivity) {
+            val mainActivity = activity as TukangMainActivity
+            user = mainActivity.user
+            tukang = mainActivity.tukang
+        }
         ambilPesananAktif()
     }
 
@@ -107,62 +121,8 @@ class PekerjaanAktifFragment : Fragment() {
                         )
 
                         ambilLaporanHarian()
-                    }
-
-                    ambilPesananWaitingApproval(
-                        if (data.length() > 0) pesananAktif else null
-                    )
-                }
-            },
-            Response.ErrorListener {
-                Log.e("apiresult", it.message.toString())
-                Toast.makeText(activity, "Gagal mengambil data pesanan aktif", Toast.LENGTH_SHORT).show()
-            }
-        ) {
-            override fun getParams(): MutableMap<String, String> {
-                val params = hashMapOf(
-                    "id_tukang" to user.id.toString(),
-                    "status_pesanan" to "in_progress"
-                )
-                return params
-            }
-        }
-
-        q.add(stringRequest)
-    }
-
-    fun ambilPesananWaitingApproval(pesananInProgress: Pesanan?) {
-        val q = Volley.newRequestQueue(activity)
-        val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_pesanan.php"
-        val stringRequest = object : StringRequest(
-            Request.Method.POST,
-            url,
-            Response.Listener<String> {
-                Log.d("apiresult", it)
-                val obj = JSONObject(it)
-                if (obj.getString("result") == "success") {
-                    val data = obj.getJSONArray("data")
-                    var pesananWaiting: Pesanan? = null
-                    if (data.length() > 0) {
-                        pesananWaiting = Gson().fromJson(
-                            data.getJSONObject(0).toString(),
-                            Pesanan::class.java
-                        )
-                    }
-
-                    if (pesananInProgress != null && pesananWaiting != null) {
-                        if (pesananInProgress.id >= pesananWaiting.id) {
-                            pesananAktif = pesananInProgress
-                        } else {
-                            pesananAktif = pesananWaiting
-                        }
                         tampilkanPesananAktif()
-                    } else if (pesananInProgress != null) {
-                        pesananAktif = pesananInProgress
-                        tampilkanPesananAktif()
-                    } else if (pesananWaiting != null) {
-                        pesananAktif = pesananWaiting
-                        tampilkanPesananAktif()
+
                     } else {
                         binding.cardKosongPekerjaanAktif.visibility = View.VISIBLE
                         binding.layoutKontenPekerjaanAktif.visibility = View.GONE
@@ -177,7 +137,7 @@ class PekerjaanAktifFragment : Fragment() {
             override fun getParams(): MutableMap<String, String> {
                 val params = hashMapOf(
                     "id_tukang" to user.id.toString(),
-                    "status_pesanan" to "waiting_approval"
+                    "status_pesanan" to "in_progress/waiting_approval"
                 )
                 return params
             }
@@ -252,7 +212,6 @@ class PekerjaanAktifFragment : Fragment() {
             txtPekerjaanDurasi.text = "${pesananAktif.estimasi_durasi_hari} Hari"
 
             // Alamat dan deskripsi
-            txtPekerjaanAlamat.text = pesananAktif.alamat_kerja
             txtPekerjaanDeskripsi.text = pesananAktif.deskripsi_pekerjaan
 
             // Metode dan status pembayaran
@@ -269,8 +228,7 @@ class PekerjaanAktifFragment : Fragment() {
                 else -> "Tidak diketahui"
             }
 
-            txtPekerjaanPembayaran.text =
-                "$metodeBayar ($statusBayar)"
+            txtPekerjaanPembayaran.text = "$metodeBayar ($statusBayar)"
 
             // Total biaya
             txtPekerjaanTotalBiaya.text = "Rp " + String.format("%,.0f", pesananAktif.total_biaya)
@@ -294,11 +252,9 @@ class PekerjaanAktifFragment : Fragment() {
             setupSpinnerProgres()
             spinnerPekerjaanProgres.isEnabled = sedangDikerjakan
 
-            btnUpdateProgress.visibility =
-                if (sedangDikerjakan) View.VISIBLE else View.GONE
+            btnUpdateProgress.visibility = if (sedangDikerjakan) View.VISIBLE else View.GONE
 
-            btnTambahLaporanHarian.visibility =
-                if (sedangDikerjakan) View.VISIBLE else View.GONE
+            btnTambahLaporanHarian.visibility = if (sedangDikerjakan) View.VISIBLE else View.GONE
         }
     }
 

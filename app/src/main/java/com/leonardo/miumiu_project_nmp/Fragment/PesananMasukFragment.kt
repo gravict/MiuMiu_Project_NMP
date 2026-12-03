@@ -68,8 +68,6 @@ class PesananMasukFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        cekPesananAktif()
-
         if (tukang.status_tersedia == 1) {
             binding.switchStatusTersedia.isChecked = true
             binding.txtStatusTersediaDesc.text = "Aktif menerima pesanan baru"
@@ -102,7 +100,7 @@ class PesananMasukFragment : Fragment() {
         super.onResume()
         if (activity is TukangMainActivity) {
             val mainActivity = activity as TukangMainActivity
-            user.nama = mainActivity.user.nama
+            user = mainActivity.user
             binding.txtNamaTukang.text = "Halo, " + user.nama
             cekPesananAktif()
         }
@@ -127,6 +125,7 @@ class PesananMasukFragment : Fragment() {
                         binding.txtKosongPesananMasuk.visibility = View.VISIBLE
                         binding.txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
                         binding.rvPesananMasuk.visibility = View.GONE
+                        binding.cardFilterPesananMasuk.visibility = View.GONE
                     } else {
                         binding.switchStatusTersedia.isEnabled = true
                         binding.txtKosongPesananMasuk.text = "Belum ada pesanan masuk."

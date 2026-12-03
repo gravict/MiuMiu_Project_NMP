@@ -21,6 +21,7 @@ import com.google.gson.reflect.TypeToken
 import com.leonardo.miumiu_project_nmp.Activity.EditProfileTukangActivity
 import com.leonardo.miumiu_project_nmp.Activity.TambahPortofolioActivity
 import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
+import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
 import com.leonardo.miumiu_project_nmp.Adapter.PortofolioAdapter
 import com.leonardo.miumiu_project_nmp.Adapter.RiwayatPekerjaanAdapter
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
@@ -96,6 +97,7 @@ class ProfileTukangFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+
         if (activity is TukangMainActivity) {
             val mainActivity = activity as TukangMainActivity
             user = mainActivity.user
@@ -241,6 +243,46 @@ class ProfileTukangFragment : Fragment() {
                     val data = obj.getJSONArray("data")
                     val sType = object : TypeToken<ArrayList<Ulasan>>() {}.type
                     listUlasan = Gson().fromJson(data.toString(), sType)
+
+                    var totalRating = 0.0
+
+                    listUlasan.forEach {
+                        totalRating += it.rating
+                    }
+
+                    val rataRata = if (listUlasan.isNotEmpty()) {
+                        totalRating / listUlasan.size
+                    } else {
+                        0.0
+                    }
+
+                    val tukangBaru = Tukang(
+                        id_pengguna = tukang.id_pengguna,
+                        id_tukang = tukang.id_tukang,
+                        id_kategori = tukang.id_kategori,
+                        nama = tukang.nama,
+                        email = tukang.email,
+                        no_hp = tukang.no_hp,
+                        alamat_url = tukang.alamat_url,
+                        lng = tukang.lng,
+                        lat = tukang.lat,
+                        bio = tukang.bio,
+                        lama_pengalaman = tukang.lama_pengalaman,
+                        tarif_dasar = tukang.tarif_dasar,
+                        status_tersedia = tukang.status_tersedia,
+                        rata_rata_rating = rataRata,
+                        kategori_id = tukang.kategori_id,
+                        nama_kategori = tukang.nama_kategori,
+                        jarak_km = tukang.jarak_km
+                    )
+
+                    tukang = tukangBaru
+
+                    if (activity is TukangMainActivity) {
+                        val mainActivity = activity as TukangMainActivity
+                        mainActivity.tukang = tukangBaru
+                    }
+                    tampilkanProfil()
                     updateListRiwayat()
                 }
             },

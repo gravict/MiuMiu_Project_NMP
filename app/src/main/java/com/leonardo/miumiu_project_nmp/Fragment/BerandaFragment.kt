@@ -89,7 +89,7 @@ class BerandaFragment : Fragment() {
         super.onResume()
         if (activity is UserMainActivity) {
             val mainActivity = activity as UserMainActivity
-            user.nama = mainActivity.user.nama
+            user = mainActivity.user
             binding.txtNamaUser.text = "Halo, " + user.nama
             ambilDataTukang()
         }

@@ -14,6 +14,7 @@ import com.android.volley.Request
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import com.leonardo.miumiu_project_nmp.Activity.UserMainActivity
 import com.leonardo.miumiu_project_nmp.Class.Pengguna
 import com.leonardo.miumiu_project_nmp.activity.LoginActivity
@@ -48,11 +49,7 @@ class ProfileUserFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.txtProfilUserNama.text = user.nama
-        binding.txtProfilUserEmail.text = user.email
-        binding.etProfilUserNama.setText(user.nama)
-        binding.etProfilUserNoHp.setText(user.no_hp)
-        binding.etProfilUserAlamatUrl.setText(user.alamat_url)
+        tampilkanProfil()
 
         binding.btnSimpanProfilUser.setOnClickListener {
             simpanProfil()
@@ -61,6 +58,24 @@ class ProfileUserFragment : Fragment() {
         binding.btnLogoutUser.setOnClickListener {
             konfirmasiLogout()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (activity is UserMainActivity) {
+            val mainActivity = activity as UserMainActivity
+            user = mainActivity.user
+            tampilkanProfil()
+        }
+    }
+
+    fun tampilkanProfil() {
+        binding.txtProfilUserNama.text = user.nama
+        binding.txtProfilUserEmail.text = user.email
+        binding.etProfilUserNama.setText(user.nama)
+        binding.etProfilUserNoHp.setText(user.no_hp)
+        binding.etProfilUserAlamatUrl.setText(user.alamat_url)
+
     }
 
     fun simpanProfil() {

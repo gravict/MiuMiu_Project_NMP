@@ -145,23 +145,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Alamat Lokasi Kerja"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:id="@+id/txtDetailPesananAlamat"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Jl. Raya Tenggilis Mejoyo No. 12, Surabaya"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
                     android:text="Deskripsi Pekerjaan"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="11sp" />
@@ -235,14 +218,22 @@
                             android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
+
                 </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnLokasiKerja"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Buka Lokasi Kerja di Maps"
+                    app:icon="@drawable/ic_location" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnHubungiTukangWa"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
-                    android:layout_marginTop="16dp"
                     android:text="Hubungi Tukang via WhatsApp"
                     app:icon="@drawable/ic_phone" />
 
