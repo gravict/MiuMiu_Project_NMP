@@ -388,7 +388,8 @@ class PekerjaanAktifFragment : Fragment() {
                         pesananAktif.nama_pelanggan,
                         pesananAktif.nama_kategori,
                         user.no_hp,
-                        pesananAktif.no_hp_pelanggan
+                        pesananAktif.no_hp_pelanggan,
+                        pesananAktif.jarak_km
                     )
 
                     Toast.makeText(
@@ -469,7 +470,8 @@ class PekerjaanAktifFragment : Fragment() {
                         pesananAktif.nama_pelanggan,
                         pesananAktif.nama_kategori,
                         user.no_hp,
-                        pesananAktif.no_hp_pelanggan
+                        pesananAktif.no_hp_pelanggan,
+                        pesananAktif.jarak_km
                     )
 
                     Toast.makeText(

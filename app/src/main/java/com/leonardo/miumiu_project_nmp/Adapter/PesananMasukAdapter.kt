@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.leonardo.miumiu_project_nmp.Activity.TukangMainActivity
 import com.leonardo.miumiu_project_nmp.Class.Pesanan
@@ -25,7 +26,8 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
                           val recyclerView: RecyclerView,
                           val txtKosongPesananMasuk: TextView,
                           val switchStatus: MaterialSwitch,
-                          val txtStatus: TextView) :
+                          val txtStatus: TextView,
+                          val card: MaterialCardView) :
     RecyclerView.Adapter<PesananMasukAdapter.ViewHolder>() {
 
     class ViewHolder(val binding: ItemPesananMasukBinding) :
@@ -54,6 +56,8 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
                 "done" -> "Selesai"
                 else -> "Status Tidak Diketahui"
             }
+
+            txtItemPesananMasukJarak.text = String.format("%.2f km dari lokasi Anda", pesanan.jarak_km)
 
             txtItemPesananMasukTanggal.text = "Mulai: ${formatTanggal(pesanan.tanggal_mulai)}"
 
@@ -102,7 +106,8 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
                                 recyclerView,
                                 txtKosongPesananMasuk,
                                 switchStatus,
-                                txtStatus
+                                txtStatus,
+                                card
                             )
 
                             if (listPesanan.isEmpty()) {
@@ -112,6 +117,7 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
                                 txtKosongPesananMasuk.visibility = View.VISIBLE
                                 txtKosongPesananMasuk.text = "Anda sudah memiliki pesanan aktif."
                                 recyclerView.visibility = View.GONE
+                                card.visibility = View.GONE
                             }
 
                         } else {
@@ -165,12 +171,14 @@ class PesananMasukAdapter(private val listPesanan: ArrayList<Pesanan>,
                                 recyclerView,
                                 txtKosongPesananMasuk,
                                 switchStatus,
-                                txtStatus
+                                txtStatus,
+                                card
                             )
 
                             if (listPesanan.isEmpty()) {
                                 txtKosongPesananMasuk.visibility = View.VISIBLE
                                 recyclerView.visibility = View.GONE
+                                card.visibility = View.GONE
                             }
 
                         } else {

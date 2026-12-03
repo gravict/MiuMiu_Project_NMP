@@ -32,6 +32,8 @@ class PesananMasukFragment : Fragment() {
 
     private lateinit var binding: FragmentPesananMasukBinding
     var listPesananMasuk: ArrayList<Pesanan> = ArrayList()
+    var listUrutkan = arrayOf("Jarak Terdekat", "Tarif Termahal", "Tanggal Terdekat")
+
     lateinit var user: Pengguna
     private lateinit var tukang: Tukang
     private var adaPesanan: Boolean = false
@@ -66,6 +68,8 @@ class PesananMasukFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        cekPesananAktif()
+
         if (tukang.status_tersedia == 1) {
             binding.switchStatusTersedia.isChecked = true
             binding.txtStatusTersediaDesc.text = "Aktif menerima pesanan baru"
@@ -74,11 +78,23 @@ class PesananMasukFragment : Fragment() {
             binding.txtStatusTersediaDesc.text = "Tidak menerima pesanan baru"
         }
 
+        val adapterUrutkan = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            listUrutkan
+        )
+        adapterUrutkan.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerUrutkanPesanan.adapter = adapterUrutkan
+
         binding.switchStatusTersedia.setOnCheckedChangeListener { _, isChecked ->
             if (binding.switchStatusTersedia.isEnabled && !adaPesanan) {
                 val status = if (isChecked) 1 else 0
                 updateStatusTukang(status)
             }
+        }
+
+        binding.btnFilterPesanan.setOnClickListener {
+            ambilPesananMasuk()
         }
     }
 
@@ -178,6 +194,13 @@ class PesananMasukFragment : Fragment() {
     }
 
     fun ambilPesananMasuk() {
+        var urutkan = "jarak_terdekat"
+        val posisiUrutkan = binding.spinnerUrutkanPesanan.selectedItemPosition
+        if (posisiUrutkan == 1) {
+            urutkan = "tarif_termahal"
+        } else if (posisiUrutkan == 2) {
+            urutkan = "tanggal_terdekat"
+        }
         val q = Volley.newRequestQueue(activity)
         val url = "https://ubaya.fun/hybrid/160424077/nmp/ambil_pesanan.php"
         val stringRequest = object : StringRequest(
@@ -198,9 +221,11 @@ class PesananMasukFragment : Fragment() {
                     if (listPesananMasuk.size == 0) {
                         binding.txtKosongPesananMasuk.visibility = View.VISIBLE
                         binding.rvPesananMasuk.visibility = View.GONE
+                        binding.cardFilterPesananMasuk.visibility = View.GONE
                     } else {
                         binding.txtKosongPesananMasuk.visibility = View.GONE
                         binding.rvPesananMasuk.visibility = View.VISIBLE
+                        binding.cardFilterPesananMasuk.visibility = View.VISIBLE
                     }
                 }
             },
@@ -213,7 +238,11 @@ class PesananMasukFragment : Fragment() {
         ) {
             override fun getParams(): MutableMap<String, String> {
                 val params = hashMapOf(
-                    "id_tukang" to user.id.toString()
+                    "id_tukang" to user.id.toString(),
+                    "status_pesanan" to "pending",
+                    "lat_tukang" to user.lat.toString(),
+                    "lng_tukang" to user.lng.toString(),
+                    "sortBy" to urutkan
                 )
                 return params
             }
@@ -230,7 +259,8 @@ class PesananMasukFragment : Fragment() {
                 binding.rvPesananMasuk,
                 binding.txtKosongPesananMasuk,
                 binding.switchStatusTersedia,
-                binding.txtStatusTersediaDesc)
+                binding.txtStatusTersediaDesc,
+                binding.cardFilterPesananMasuk)
         }
     }
 

@@ -22,7 +22,8 @@ data class Pesanan(
     val nama_pelanggan: String,
     val nama_kategori: String,
     val no_hp_tukang: String,
-    val no_hp_pelanggan: String
+    val no_hp_pelanggan: String,
+    val jarak_km: Double
 ) : Parcelable {
 
     override fun describeContents(): Int {
@@ -49,6 +50,7 @@ data class Pesanan(
         dest.writeString(nama_kategori)
         dest.writeString(no_hp_tukang)
         dest.writeString(no_hp_pelanggan)
+        dest.writeDouble(jarak_km)
     }
 
     constructor(parcel: Parcel) : this(
@@ -70,7 +72,8 @@ data class Pesanan(
         parcel.readString() ?: "",
         parcel.readString() ?: "",
         parcel.readString() ?: "",
-        parcel.readString() ?: ""
+        parcel.readString() ?: "",
+        parcel.readDouble()
     )
 
     companion object CREATOR : Parcelable.Creator<Pesanan> {
