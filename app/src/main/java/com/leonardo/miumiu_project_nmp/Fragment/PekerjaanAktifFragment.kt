@@ -29,6 +29,7 @@ import com.leonardo.miumiu_project_nmp.Class.Tukang
 import com.leonardo.miumiu_project_nmp.databinding.FragmentPekerjaanAktifBinding
 import org.json.JSONObject
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 class PekerjaanAktifFragment : Fragment() {
@@ -91,6 +92,19 @@ class PekerjaanAktifFragment : Fragment() {
             val intent = Intent(Intent.ACTION_VIEW, uri)
             startActivity(intent)
         }
+
+        binding.btnPekerjaanHubungiWa.setOnClickListener {
+            val nomor = pesananAktif.no_hp_pelanggan.replaceFirst("^0".toRegex(), "62")
+                .replace(Regex("[^0-9]"), "")
+            val pesan = Uri.encode("Halo, saya ingin menanyakan terkait pesanan Anda")
+
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://wa.me/$nomor?text=$pesan")
+            )
+
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {
@@ -119,6 +133,36 @@ class PekerjaanAktifFragment : Fragment() {
                             data.getJSONObject(0).toString(),
                             Pesanan::class.java
                         )
+
+                        val formatDatabase = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                        val tanggalMulai = formatDatabase.parse(pesananAktif.tanggal_mulai)
+                        val today = formatDatabase.parse(formatDatabase.format(Date()))
+
+                        if (tanggalMulai != null && today != null && tanggalMulai.after(today)) {
+                            with(binding) {
+                                txtBelumMulai.visibility = View.VISIBLE
+                                cardDeskripsiPekerjaan.isEnabled = false
+                                btnLokasiKerja.isEnabled = true
+                                btnKonfirmasiLunas.isEnabled = false
+                                btnPekerjaanHubungiWa.isEnabled = true
+                                cardProgress.visibility = View.GONE
+                                linearLayoutLaporan.visibility = View.GONE
+                                txtKosongLaporanTukang.visibility = View.GONE
+                                rvLaporanHarianTukang.visibility = View.GONE
+                            }
+                        } else {
+                            with(binding) {
+                                txtBelumMulai.visibility = View.GONE
+                                cardDeskripsiPekerjaan.isEnabled = true
+                                btnLokasiKerja.isEnabled = true
+                                btnKonfirmasiLunas.isEnabled = true
+                                btnPekerjaanHubungiWa.isEnabled = true
+                                cardProgress.visibility = View.VISIBLE
+                                linearLayoutLaporan.visibility = View.VISIBLE
+                                txtKosongLaporanTukang.visibility = View.VISIBLE
+                                rvLaporanHarianTukang.visibility = View.VISIBLE
+                            }
+                        }
 
                         ambilLaporanHarian()
                         tampilkanPesananAktif()
@@ -466,8 +510,19 @@ class PekerjaanAktifFragment : Fragment() {
 
     private fun tampilkanLaporanHarian() {
         if (listLaporanHarian.isEmpty()) {
-            binding.txtKosongLaporanTukang.visibility = View.VISIBLE
-            binding.rvLaporanHarianTukang.visibility = View.GONE
+            val formatDatabase = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            val tanggalMulai = formatDatabase.parse(pesananAktif.tanggal_mulai)
+            val today = formatDatabase.parse(formatDatabase.format(Date()))
+
+            if (tanggalMulai != null && today != null && tanggalMulai.after(today)) {
+                with(binding) {
+                    txtKosongLaporanTukang.visibility = View.GONE
+                    binding.rvLaporanHarianTukang.visibility = View.GONE
+                }
+            } else {
+                binding.txtKosongLaporanTukang.visibility = View.VISIBLE
+                binding.rvLaporanHarianTukang.visibility = View.GONE
+            }
         } else {
             binding.txtKosongLaporanTukang.visibility = View.GONE
             binding.rvLaporanHarianTukang.visibility = View.VISIBLE
