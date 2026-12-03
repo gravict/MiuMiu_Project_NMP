@@ -55,29 +55,14 @@
                     android:scaleType="centerCrop"
                     android:visibility="gone" />
 
-                <androidx.camera.view.PreviewView
-                    android:id="@+id/previewKamera"
-                    android:layout_width="match_parent"
-                    android:layout_height="250dp"
-                    android:layout_marginTop="6dp"
-                    android:visibility="gone" />
-
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAmbilFotoLaporan"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
                     android:layout_marginTop="10dp"
-                    android:text="Buka Kamera"
-                    app:icon="@drawable/ic_camera" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCaptureFoto"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="8dp"
                     android:text="Ambil Foto"
-                    android:visibility="gone" />
+                    app:icon="@drawable/ic_camera" />
 
                 <TextView
                     android:layout_width="wrap_content"
