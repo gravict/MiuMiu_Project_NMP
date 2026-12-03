@@ -67,7 +67,6 @@ class LoginActivity : AppCompatActivity() {
                             )
                             if (pengguna.peran == "user") {
                                 Toast.makeText(this, "Login berhasil sebagai User", Toast.LENGTH_SHORT).show()
-                                // TODO: Arahkan ke UserMainActivity setelah logika POV User dibuat
                                 val intent = Intent(this, UserMainActivity::class.java)
                                 intent.putExtra("EXTRA_PENGGUNA", pengguna)
                                 startActivity(intent)

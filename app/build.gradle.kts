@@ -38,12 +38,6 @@ android {
 }
 
 dependencies {
-    val cameraxVersion = "1.7.0"
-
-    implementation("androidx.camera:camera-core:$cameraxVersion")
-    implementation("androidx.camera:camera-camera2:$cameraxVersion")
-    implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
-    implementation("androidx.camera:camera-view:$cameraxVersion")
     implementation("com.squareup.picasso:picasso:2.71828")
     implementation("com.google.code.gson:gson:2.13.2")
     implementation("com.android.volley:volley:1.2.1")

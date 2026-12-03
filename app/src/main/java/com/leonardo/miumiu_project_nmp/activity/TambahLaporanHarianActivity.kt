@@ -67,44 +67,39 @@ class TambahLaporanHarianActivity : AppCompatActivity() {
             if (deskripsi.isEmpty() || imageBitmap == null) {
                 Toast.makeText(this, "Lengkapi deskripsi dan foto laporan", Toast.LENGTH_SHORT).show()
             } else {
-                val bitmap = imageBitmap!!
-                Thread {
-                    val stream = ByteArrayOutputStream()
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, 90, stream)
-                    val base64Foto = Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP)
+                val stream = ByteArrayOutputStream()
+                imageBitmap!!.compress(Bitmap.CompressFormat.JPEG, 90, stream)
+                val base64Foto = Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP)
 
-                    runOnUiThread {
-                        val q = Volley.newRequestQueue(this)
-                        val request = object : StringRequest(
-                            Method.POST,
-                            "https://ubaya.fun/hybrid/160424077/nmp/tambah_laporan.php",
-                            Response.Listener { response ->
-                                val obj = JSONObject(response)
+                val q = Volley.newRequestQueue(this)
+                val request = object : StringRequest(
+                    Method.POST,
+                    "https://ubaya.fun/hybrid/160424077/nmp/tambah_laporan.php",
+                    Response.Listener { response ->
+                        val obj = JSONObject(response)
 
-                                if (obj.getString("result") == "success") {
-                                    Toast.makeText(this, "Laporan berhasil dikirim", Toast.LENGTH_SHORT).show()
-                                    finish()
-                                } else {
-                                    Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
-                                }
-                            },
-                            Response.ErrorListener { error ->
-                                Log.e("LAPORAN_ERROR", error.message.toString())
-                                Toast.makeText(this, "Gagal menghubungi server", Toast.LENGTH_SHORT).show()
-                            }
-                        ) {
-                            override fun getParams(): MutableMap<String, String> {
-                                return hashMapOf(
-                                    "id_pesanan" to pesananAktif.id.toString(),
-                                    "deskripsi" to deskripsi,
-                                    "foto_progres" to base64Foto
-                                )
-                            }
+                        if (obj.getString("result") == "success") {
+                            Toast.makeText(this, "Laporan berhasil dikirim", Toast.LENGTH_SHORT).show()
+                            finish()
+                        } else {
+                            Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
                         }
-
-                        q.add(request)
+                    },
+                    Response.ErrorListener { error ->
+                        Log.e("LAPORAN_ERROR", error.message.toString())
+                        Toast.makeText(this, "Gagal menghubungi server", Toast.LENGTH_SHORT).show()
                     }
-                }.start()
+                ) {
+                    override fun getParams(): MutableMap<String, String> {
+                        return hashMapOf(
+                            "id_pesanan" to pesananAktif.id.toString(),
+                            "deskripsi" to deskripsi,
+                            "foto_progres" to base64Foto
+                        )
+                    }
+                }
+
+                q.add(request)
             }
         }
     }

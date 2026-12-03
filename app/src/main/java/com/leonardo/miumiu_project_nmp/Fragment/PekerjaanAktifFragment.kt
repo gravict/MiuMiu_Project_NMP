@@ -94,8 +94,15 @@ class PekerjaanAktifFragment : Fragment() {
         }
 
         binding.btnPekerjaanHubungiWa.setOnClickListener {
-            val nomor = pesananAktif.no_hp_pelanggan.replaceFirst("^0".toRegex(), "62")
-                .replace(Regex("[^0-9]"), "")
+            var nomor = ""
+            for (ch in pesananAktif.no_hp_pelanggan) {
+                if (ch in '0'..'9') {
+                    nomor += ch
+                }
+            }
+            if (nomor.startsWith("0")) {
+                nomor = "62" + nomor.substring(1)
+            }
             val pesan = Uri.encode("Halo, saya ingin menanyakan terkait pesanan Anda")
 
             val intent = Intent(

@@ -72,8 +72,15 @@ class DetailPesananUserActivity : AppCompatActivity() {
             startActivity(intent)
         }
         binding.btnHubungiTukangWa.setOnClickListener {
-            val nomor = pesanan.no_hp_tukang.replaceFirst("^0".toRegex(), "62")
-                .replace(Regex("[^0-9]"), "")
+            var nomor = ""
+            for (ch in pesanan.no_hp_tukang) {
+                if (ch in '0'..'9') {
+                    nomor += ch
+                }
+            }
+            if (nomor.startsWith("0")) {
+                nomor = "62" + nomor.substring(1)
+            }
             val pesan = Uri.encode("Halo, saya ingin menanyakan terkait pesanan saya")
 
             val intent = Intent(

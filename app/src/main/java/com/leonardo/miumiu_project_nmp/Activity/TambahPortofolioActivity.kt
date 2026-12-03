@@ -65,55 +65,55 @@ class TambahPortofolioActivity : AppCompatActivity() {
             if (judul.isEmpty() || fotoSebelum == null || fotoSesudah == null ||
                 durasi.isEmpty() || estimasiBiaya.isEmpty()) {
                 Toast.makeText(this, "Lengkapi semua data", Toast.LENGTH_SHORT).show()
-            }
+            } else {
+                val base64Sebelum = contentResolver.openInputStream(fotoSebelum!!)?.use {
+                    Base64.encodeToString(it.readBytes(), Base64.NO_WRAP)
+                }
 
-            val base64Sebelum = contentResolver.openInputStream(fotoSebelum!!)?.use {
-                Base64.encodeToString(it.readBytes(), Base64.NO_WRAP)
-            }
+                val base64Sesudah = contentResolver.openInputStream(fotoSesudah!!)?.use {
+                    Base64.encodeToString(it.readBytes(), Base64.NO_WRAP)
+                }
 
-            val base64Sesudah = contentResolver.openInputStream(fotoSesudah!!)?.use {
-                Base64.encodeToString(it.readBytes(), Base64.NO_WRAP)
-            }
+                if (base64Sebelum == null || base64Sesudah == null) {
+                    Toast.makeText(this, "Gagal membaca foto", Toast.LENGTH_SHORT).show()
+                } else {
+                    val q = Volley.newRequestQueue(this)
+                    val request = object : StringRequest(
+                        Method.POST,
+                        "https://ubaya.fun/hybrid/160424077/nmp/tambah_portofolio.php",
+                        Response.Listener { response ->
+                            Log.d("apiresult", response)
 
-            if (base64Sebelum == null || base64Sesudah == null) {
-                Toast.makeText(this, "Gagal membaca foto", Toast.LENGTH_SHORT).show()
-            }
-
-            val q = Volley.newRequestQueue(this)
-            val request = object : StringRequest(
-                Method.POST,
-                "https://ubaya.fun/hybrid/160424077/nmp/tambah_portofolio.php",
-                Response.Listener { response ->
-                    Log.d("apiresult", response)
-
-                    val obj = JSONObject(response)
-                    if (obj.getString("result") == "success") {
-                        Toast.makeText(this, "Portofolio berhasil ditambahkan", Toast.LENGTH_SHORT).show()
-                        finish()
-                    } else {
-                        Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                            val obj = JSONObject(response)
+                            if (obj.getString("result") == "success") {
+                                Toast.makeText(this, "Portofolio berhasil ditambahkan", Toast.LENGTH_SHORT).show()
+                                finish()
+                            } else {
+                                Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        Response.ErrorListener {
+                            Log.e("apiresult", it.toString())
+                            Toast.makeText(this, "Gagal mengirim data", Toast.LENGTH_SHORT).show()
+                        }
+                    ) {
+                        override fun getParams(): MutableMap<String, String> {
+                            val params = hashMapOf(
+                                "id_profil_tukang" to tukang.id_tukang.toString(),
+                                "judul" to judul,
+                                "deskripsi" to deskripsi,
+                                "durasi_hari" to durasi,
+                                "estimasi_biaya" to estimasiBiaya,
+                                "foto_sebelum" to base64Sebelum,
+                                "foto_sesudah" to base64Sesudah
+                            )
+                            return params
+                        }
                     }
-                },
-                Response.ErrorListener {
-                    Log.e("apiresult", it.toString())
-                    Toast.makeText(this, "Gagal mengirim data", Toast.LENGTH_SHORT).show()
-                }
-            ) {
-                override fun getParams(): MutableMap<String, String> {
-                    val params = hashMapOf(
-                        "id_profil_tukang" to tukang.id_tukang.toString(),
-                        "judul" to judul,
-                        "deskripsi" to deskripsi,
-                        "durasi_hari" to durasi,
-                        "estimasi_biaya" to estimasiBiaya,
-                        "foto_sebelum" to base64Sebelum!!,
-                        "foto_sesudah" to base64Sesudah!!
-                    )
-                    return params
+
+                    q.add(request)
                 }
             }
-
-            q.add(request)
         }
     }
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
