@@ -42,7 +42,5 @@ Tukangku adalah aplikasi Android berbasis Kotlin dan XML Views yang dirancang un
 
 ### Penggunaan Tools AI
 Dalam pengembangan proyek Tukangku, tim pengembang menggunakan bantuan tools AI sebagai berikut:
-1. Gemini: Digunakan untuk debugging error pada aplikasi Android (misalnya analisis crash logcat, perbaikan parsing JSON pada Volley, penyesuaian intent kamera, serta perbaikan bug pada komponen UI dan validasi), mencari referensi pembuatan layout XML, meminta penjelasan konsep pengembangan Android, serta membantu menyusun dokumentasi pada file README.
-2. ChatGPT: Digunakan untuk membantu membuat kerangka dasar web service PHP, merancang struktur data JSON untuk pertukaran data antara aplikasi Android dan database MySQL, serta membantu debugging error dan perbaikan logika aplikasi.
-
-Seluruh kode hasil referensi tetap dipelajari, disesuaikan dengan materi yang diajarkan di kelas, diuji secara manual di emulator maupun perangkat fisik, dan dipertanggungjawabkan sepenuhnya oleh anggota kelompok kami.
+1. Gemini: Digunakan untuk debugging error pada aplikasi Android (analisis crash logcat, perbaikan parsing JSON pada Volley, penyesuaian intent kamera, serta perbaikan bug pada aplikasi), mencari referensi pembuatan layout XML, dan membantu menyusun dokumentasi pada file README.
+2. ChatGPT: Digunakan untuk membantu membuat kerangka dasar web service PHP, merancang struktur data JSON untuk pengiriman data dari database MySQL ke aplikasi Android melalui web service PHP, serta membantu debugging error dan perbaikan logika aplikasi.
