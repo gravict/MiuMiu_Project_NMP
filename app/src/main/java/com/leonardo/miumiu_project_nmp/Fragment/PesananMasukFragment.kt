@@ -94,6 +94,10 @@ class PesananMasukFragment : Fragment() {
         binding.btnFilterPesanan.setOnClickListener {
             ambilPesananMasuk()
         }
+
+        binding.fabRefreshPesananMasuk.setOnClickListener {
+            ambilPesananMasuk()
+        }
     }
 
     override fun onResume() {
